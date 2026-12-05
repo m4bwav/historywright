@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.8.1 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-1, budget counts only read text.
 - 0.1.0 (2026-10-18): first release, C-20261017-1 to C-20261018-4. https://github.com/m4bwav/historywright/releases/tag/v0.1.0
 - 0.2.0 (2026-10-18): C-20261018-5 to C-20261018-10. https://github.com/m4bwav/historywright/releases/tag/v0.2.0
 - 0.3.0 (2026-10-24): C-20261021-1 to C-20261023-3 (the tag was cut before PR #21 merged, so C-20261024-1 and -2 were not in it). https://github.com/m4bwav/historywright/releases/tag/v0.3.0
@@ -19,6 +20,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 - 0.8.0 (2026-11-19): C-20261119-1 and -2. https://github.com/m4bwav/historywright/releases/tag/v0.8.0
 
 ## Changes
+
+### C-20261205-1 · 2026-12-05 · Budget counts only read text (0.8.1)
+- because: user request (yellow size rows came from scripts and content that never enter the model's context)
+- files: scripts/budget.py
+- The size budget counts only what an agent reads. The installed-folder KB row is now "readable markdown in skills/, KB" (.md and .txt under skills/, evals and fixtures excluded; green 100, yellow 175, 67 KB today). Raw installed size, tracked repository size and the largest file under skills/ are info rows: printed, never yellow, red only past an accident ceiling (installed 5 MB, repository 20 MB, any file under skills/ 1 MB). No skill content changed.
 
 ### C-20261119-2 · 2026-11-19 · Version 0.8.0: Loewen checks
 - because: release C-20261119-1
