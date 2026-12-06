@@ -86,7 +86,7 @@ into the agent's skills directory. Keep the three together; the siblings use the
     # macOS / Linux
     for s in historywright/skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 
-Needs only Python 3.9+. First run: `python skills/historywright/scripts/hw.py doctor`.
+Needs only [Python 3.9+](https://github.com/m4bwav/historywright/wiki/Install-Python). New to this? Start with [Getting started](https://github.com/m4bwav/historywright/wiki/Getting-Started); [Troubleshooting](https://github.com/m4bwav/historywright/wiki/Troubleshooting) covers the usual setup errors. First run: `python skills/historywright/scripts/hw.py doctor`.
 
 ## Quick start
 
