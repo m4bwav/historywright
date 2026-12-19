@@ -384,3 +384,10 @@ Newest first within the day. Track is subject, tooling, practice, or testing. Cr
 - Magnitude: n/a (initial)
 - Suggested response: adopt
 - Applied: skill guards and hw.py (cited in place)
+
+### R-20261219-1 · 2026-12-19 · Text Restoration of Ancient Documents with Language Models
+- Summary: Restoring lacunae in damaged manuscripts with language models, with decoding strategies that respect gap length vs tokenization. Watch item for historywright source work.
+- Track: subject
+- Sources: https://arxiv.org/abs/2608.28170
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
