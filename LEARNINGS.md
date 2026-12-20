@@ -6,6 +6,13 @@ Write an entry the moment a real signal happens: a user correction, the same err
 
 ## Active
 
+### L-015 · 2026-12-20 · OpenAlex misses most US dissertations; department alumni lists and university repositories have them
+- Trigger: 2026-12-20, looking up a person's 2011 classics PhD: no record in the OpenAlex mirror or API under any name form or the title; the University of Florida classics alumni page gave title, year and advisor, and UF Digital Collections held the full PDF.
+- Hypothesis: theses reach OpenAlex only through repositories that feed it; ProQuest-only and many university theses are absent.
+- Rule: for a dissertation, ask or find the school and field first, then check the department's PhD alumni or dissertation list, the university repository and WorldCat; never cite an OpenAlex miss as proof a thesis does not exist. A thesis found this way is a scholarly source like any other.
+- Scope: historywright-sources
+- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-12-20
+
 ### L-014 · 2026-11-01 · A hand-made GitHub release broke the tag-push release workflow
 - Trigger: after pushing v0.5.1 the session ran `gh release create` itself; the release workflow, started by the same tag push, then failed with "a release with the same tag name already exists" and attached no zip.
 - Hypothesis: `.github/workflows/release.yml` builds the zip and creates the release on every `v*` tag push, so any release made by hand races it.
