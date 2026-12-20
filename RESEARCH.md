@@ -391,3 +391,17 @@ Newest first within the day. Track is subject, tooling, practice, or testing. Cr
 - Sources: https://arxiv.org/abs/2608.28170
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
+
+### R-20261220-1 · 2026-12-20 · OCR/HTR Models for Postwar Japanese Student and Social Movement Documents
+- Summary: Released models: NDL-OCR line detector plus a LoRA-adapted Qwen3.6-35B-A3B recognizer for postwar Japanese documents. For historywright: a ready local route for Japanese archival transcription.
+- Track: subject
+- Sources: https://doi.org/10.5281/zenodo.23291037
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b3-keepers.json)
+
+### R-20261220-2 · 2026-12-20 · From AI-OCR to Knowledge Graphs: A Data-Driven Research Infrastructure for Japanese Historical Materials
+- Summary: End-to-end workflow: images, OCR and correction, NER, geocoding, markup, event modelling, visualization, feedback. For historywright: a reference pipeline for source-to-event-graph work.
+- Track: subject
+- Sources: https://doi.org/10.23919/pnc71954.2026.11768290
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b3-keepers.json)
