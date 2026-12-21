@@ -215,6 +215,48 @@ class Wikidata(unittest.TestCase):
         self.assertTrue(w and "psv:P569" in w[0])
         self.assertEqual(S.sparql_warnings("SELECT ?x WHERE { ?x wdt:P31 wd:Q5 }"), [])
 
+    def test_sparql_endpoint_versions(self):
+        calls = []
+
+        def fake(url, **kw):
+            calls.append(url)
+            return {"head": {"vars": ["x"]}, "results": {"bindings": [{"x": {"value": "1"}}]}}, None
+
+        old, S.get_json = S.get_json, fake
+        try:
+            run("wd", "sparql", "SELECT ?x WHERE { ?x wdt:P31 wd:Q5 }")
+            code, d = run("wd", "sparql", "SELECT ?x WHERE { ?x wdt:P31 wd:Q5 }", "--scholarly", "--v1")
+        finally:
+            S.get_json = old
+        self.assertTrue(calls[0].startswith("https://query-next.wikidata.org/sparql?"), calls)
+        self.assertTrue(calls[1].startswith("https://query-scholarly.wikidata.org/sparql?"), calls)
+        self.assertEqual((d["endpoint"], d["count"]), ("https://query-scholarly.wikidata.org/sparql", 1))
+
+    def test_getty_search_is_an_exact_term_query(self):
+        calls = []
+
+        def fake(url, **kw):
+            calls.append(url)
+            row = {"s": {"value": "http://vocab.getty.edu/tgn/7011781"}, "l": {"value": "London"}}
+            return {"results": {"bindings": [row]}}, S.fetch("https://example.org/caesar-source")
+
+        old, S.get_json = S.get_json, fake
+        try:
+            code, d = run("src", "getty-vocab", 'Londin"ium')
+        finally:
+            S.get_json = old
+        self.assertTrue(calls[0].startswith("https://data.getty.edu/vocab/sparql?query="), calls)
+        self.assertIn("%22Londinium%22", calls[0])
+        self.assertEqual(d["results"][0]["title"], "London")
+        self.assertEqual(d["results"][0]["url"], "http://vocab.getty.edu/tgn/7011781")
+
+    def test_sparql_warns_on_blazegraph_only_syntax(self):
+        q = "SELECT ?x WHERE { SERVICE wikibase:mwapi { bd:serviceParam wikibase:api 'Search' } }"
+        self.assertIn("--v1", S.sparql_warnings(q)[0])
+        self.assertEqual(S.sparql_warnings(q, "v1"), [])
+        label = "SELECT ?xLabel WHERE { SERVICE wikibase:label { bd:serviceParam wikibase:language 'en' } }"
+        self.assertEqual(S.sparql_warnings(label), [])
+
     def test_search_and_qid_check(self):
         code, d = run("wd", "search", "Julius Caesar", "--limit", "3")
         self.assertEqual(d["results"][0]["qid"], "Q1048")

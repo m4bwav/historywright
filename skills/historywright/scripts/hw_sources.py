@@ -10,7 +10,11 @@ from hw_net import (as_list, contact, dig, fetch, get_json, get_key, html_to_tex
                     source)
 
 WD_API = "https://www.wikidata.org/w/api.php"
-WDQS = {"main": "https://query.wikidata.org/sparql", "scholarly": "https://query-scholarly.wikidata.org/sparql"}
+# v2 runs QLever (live 2026-11-23). v1 (Blazegraph) slows down from February 2027 and ends 2027-06-30 (R-20261221-2).
+WDQS = {"v2": {"main": "https://query-next.wikidata.org/sparql",
+               "scholarly": "https://query-scholarly-next.wikidata.org/sparql"},
+        "v1": {"main": "https://query.wikidata.org/sparql",
+               "scholarly": "https://query-scholarly.wikidata.org/sparql"}}
 WP_REST = "https://{lang}.wikipedia.org/api/rest_v1"
 WP_API = "https://{lang}.wikipedia.org/w/api.php"
 
@@ -181,8 +185,17 @@ def wd_entity(qid, lang="en"):
 _WDT_TIME = re.compile(r"wdt:(P\d+)")
 
 
-def sparql_warnings(query):
+# Blazegraph-only parts the v2 service does not take, from the migration guide.
+_V1_ONLY = re.compile(r"wikibase:(?:mwapi|decodeURI|around|box|isSomeValue)\b|geof:distance\b|bd:(?:slice|sample)\b|"
+                      r"\bhint:\w+|\bgas:\w+")
+
+
+def sparql_warnings(query, version="v2"):
     w = []
+    old = sorted(set(_V1_ONLY.findall(query)))
+    if version == "v2" and old:
+        w.append("%s is Blazegraph-only: rewrite it (Wikidata:SPARQL query service/WDQS backend update/Migrate) or "
+                 "run with --v1 until June 2027" % ", ".join(old))
     for p in _WDT_TIME.findall(query):
         if p in TIME_PROPS:
             w.append("wdt:%s returns only the best-ranked value and SPARQL shifts BCE years (XSD year 0) and converts "
@@ -191,10 +204,11 @@ def sparql_warnings(query):
     return w
 
 
-def wd_sparql(query, graph="main"):
-    url = WDQS[graph] + "?" + qs({"query": query, "format": "json"})
+def wd_sparql(query, graph="main", version="v2"):
+    url = WDQS[version][graph] + "?" + qs({"query": query, "format": "json"})
     data, r = get_json(url, accept="application/sparql-results+json", timeout=70)
-    out = {"api": "sparql", "graph": graph, "warnings": sparql_warnings(query)}
+    out = {"api": "sparql", "graph": graph, "endpoint": WDQS[version][graph],
+           "warnings": sparql_warnings(query, version)}
     if data is None:
         out.update(ok=False, error=r.error or "query failed", status=r.status, body=r.text()[:300])
         return out
@@ -534,6 +548,8 @@ def src_search(sid, query, limit=10, detail=0):
         return {"ok": False, "error": "%s is link-out only (%s); open %s yourself or ask the user" %
                 (s["name"], s.get("access"), s.get("url")), "url": s.get("url")}
     sp = s["search"]
+    if "/sparql?" in sp["url"]:  # {q} sits inside a quoted string there
+        query = query.replace('"', "").replace(chr(92), "")
     key = get_key(s["key"]) if s.get("key") else None
     if s.get("key") and not key and "{key}" in sp["url"] and not sp.get("demo_key"):
         return {"ok": False, "error": "%s needs a free key (%s); see hw.py keys status" % (s["name"], s["key"])}

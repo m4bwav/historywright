@@ -177,7 +177,7 @@ def cmd_wd(a):
         return out(S.wd_entity(a.value, a.lang))
     if a.sub == "sparql":
         q = Path(a.value).read_text(encoding="utf-8") if os.path.isfile(a.value) else a.value
-        return out(S.wd_sparql(q, "scholarly" if a.scholarly else "main"))
+        return out(S.wd_sparql(q, "scholarly" if a.scholarly else "main", "v1" if a.v1 else "v2"))
     return fail("unknown wd command")
 
 
@@ -530,7 +530,8 @@ def build():
     x.add_argument("--prop", help="comma list, e.g. P569,P570")
     x.add_argument("--lang", default="en")
     x.add_argument("--limit", type=int, default=7)
-    x.add_argument("--scholarly", action="store_true", help="query-scholarly.wikidata.org")
+    x.add_argument("--scholarly", action="store_true", help="the scholarly-articles graph")
+    x.add_argument("--v1", action="store_true", help="the old Blazegraph service, until June 2027")
     x.set_defaults(fn=cmd_wd)
 
     x = sp.add_parser("wp")

@@ -1,6 +1,6 @@
 {
   "registry": "1",
-  "updated": "2026-10-23",
+  "updated": "2026-12-21",
   "notes": "Seed source registry for historywright, read by hw.py and the historywright-sources skill. tier: 1 primary or expert-curated, 2 curated reference or aggregator, 3 crowd-sourced tertiary (a finder, never the cited authority). access: open (no sign-up), ua-required (refuses clients without an identifying User-Agent), key-optional (works keyless at reduced depth; a free key goes further), key-required (needs a key: with route src it is a free instant key substituted for {key}; with route link-out it is gated by email or approval), paid (subscription), browse-only (web pages, no API), bulk-only (dumps or GitHub, no query API), link-out (only a link). route: wd, wp, place, oa, doi or cal when an hw.py command owns the source; src when the generic search block works; link-out when hw.py does not query it (paid, browse-only, bulk-only, bot-walled, or an open API the JSON search cannot drive, such as XML, SPARQL or identifier lookups; such an API keeps its probe). search: {q} is the URL-encoded query and {key} the user's key; items is a dotted path to the result list (empty means the response itself; an object's values are taken as a list); fields are dotted paths inside one item (numeric segments index lists; an empty path means the item itself); optional link is a URL template filled from the extracted fields; optional skip drops leading rows (a CDX header); optional headers are sent with the search and with the probe (a header-gated API such as artic). detail: a second call per result, its url filled from the field named by id_field; items null means the response is the record. ua: plain means send 'historywright <contact email>' instead of the standard User-Agent. pace_s: minimum seconds between requests to the host, from the documented limit (0.5 when none is documented, never below 0.1). probe: one cheap keyless call (or a public demo key) and its expected status; null for paid, browse-only, bulk-only and bot-walled entries. mirrors: Wikipedia mirror and derivative domains (suffix match) that never count as independent corroboration.",
   "mirrors": [
     "academic-accelerator.com",
@@ -61,7 +61,7 @@
         "url": "https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=Q1048&property=P569&format=json",
         "expect": 200
       },
-      "notes": "Read full statements (wbgetclaims, or SPARQL p:/ps:/psv: at query.wikidata.org/sparql), never wdt: truthy values, which hide disputed statements (Caesar's 102 BC). SPARQL timeValue uses XSD year 0 and converts to Gregorian; the JSON uses historical numbering. WDQS: 60 s timeout, 5 parallel per IP. Wikimedia limits since 2026-03-12: 200/min with a contact User-Agent, 10/min without, concurrency 3, honour Retry-After. Counts as tier 2 where the statement carries a reference.",
+      "notes": "Read full statements (wbgetclaims, or SPARQL p:/ps:/psv: at query-next.wikidata.org/sparql), never wdt: truthy values, which hide disputed statements (Caesar's 102 BC). SPARQL timeValue uses XSD year 0 and converts to Gregorian; the JSON uses historical numbering. WDQS v2 (QLever) since 2026-11-23: about 240 requests a minute; v1 ends 2027-06-30. Wikimedia limits since 2026-03-12: 200/min with a contact User-Agent, 10/min without, concurrency 3, honour Retry-After. Counts as tier 2 where the statement carries a reference.",
       "checked": "2026-10-17",
       "research": "R-20261017-2"
     },
@@ -80,17 +80,17 @@
       "licence": "CC0",
       "access": "ua-required",
       "key": null,
-      "host": "query-scholarly.wikidata.org",
+      "host": "query-scholarly-next.wikidata.org",
       "pace_s": 1.0,
       "route": "wd",
-      "url": "https://query-scholarly.wikidata.org/",
+      "url": "https://query-scholarly-next.wikidata.org/",
       "search": null,
       "detail": null,
       "probe": {
-        "url": "https://query-scholarly.wikidata.org/sparql?query=ASK%7B%7D&format=json",
+        "url": "https://query-scholarly-next.wikidata.org/sparql?query=ASK%7B%7D&format=json",
         "expect": 200
       },
-      "notes": "Split since 2025-05-09; people, places and events stay in the main graph at query.wikidata.org, and the two federate. The legacy full-graph endpoint went in about January 2026. Limits: 60 s timeout, 60 s of processing per minute per User-Agent and IP, 30 error queries a minute, 5 parallel per IP. The Blazegraph replacement is undecided (QLever leads).",
+      "notes": "Split since 2025-05-09; people, places and events stay in the main graph at query.wikidata.org, and the two federate. The legacy full-graph endpoint went in about January 2026. Limits: 60 s timeout, 60 s of processing per minute per User-Agent and IP, 30 error queries a minute, 5 parallel per IP. Those are the old service's limits: v2 (QLever) went live 2026-11-23 at query-scholarly-next.wikidata.org and hw.py uses it (about 18 queries at once and 240 requests a minute, provisional); v1 slows from February 2027 and ends 2027-06-30.",
       "checked": "2026-10-17",
       "research": "R-20261017-5"
     },
@@ -337,31 +337,30 @@
         "all"
       ],
       "tier": 2,
-      "licence": "ODC-By 1.0",
+      "licence": "CC0",
       "access": "open",
       "key": null,
-      "host": "vocab.getty.edu",
+      "host": "data.getty.edu",
       "pace_s": 0.5,
       "route": "src",
-      "url": "https://www.getty.edu/research/tools/vocabularies/",
+      "url": "https://data.getty.edu/vocabularies/docs/",
       "search": {
-        "url": "https://vocab.getty.edu/sparql.json?query=select%20%3Fs%20%3Fl%20%3Fscheme%20%7B%3Fs%20luc%3Aterm%20%22{q}%22%3B%20skos%3AinScheme%20%3Fscheme%3B%20gvp%3AprefLabelGVP%2Fxl%3AliteralForm%20%3Fl%7D%20limit%2010",
+        "url": "https://data.getty.edu/vocab/sparql?query=prefix%20crm%3A%20%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E%20prefix%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20select%20distinct%20%3Fs%20%3Fl%20%7B%20%3Fn%20crm%3AP190_has_symbolic_content%20%22{q}%22%20.%20%3Fs%20crm%3AP1_is_identified_by%20%3Fn%20%3B%20rdfs%3Alabel%20%3Fl%20%7D%20limit%2010",
         "items": "results.bindings",
         "fields": {
           "title": "l.value",
           "url": "s.value",
-          "id": "s.value",
-          "scheme": "scheme.value"
+          "id": "s.value"
         }
       },
       "detail": null,
       "probe": {
-        "url": "https://vocab.getty.edu/sparql.json?query=select%20%3Fs%20%3Fl%20%3Fscheme%20%7B%3Fs%20luc%3Aterm%20%22helmet%22%3B%20skos%3AinScheme%20%3Fscheme%3B%20gvp%3AprefLabelGVP%2Fxl%3AliteralForm%20%3Fl%7D%20limit%201",
+        "url": "https://data.getty.edu/vocab/sparql?query=prefix%20crm%3A%20%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E%20prefix%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20select%20distinct%20%3Fs%20%3Fl%20%7B%20%3Fn%20crm%3AP190_has_symbolic_content%20%22cuirasses%22%20.%20%3Fs%20crm%3AP1_is_identified_by%20%3Fn%20%3B%20rdfs%3Alabel%20%3Fl%20%7D%20limit%201",
         "expect": 200
       },
-      "notes": "XML web services and relational downloads retired (final sets 2026-01-30); SPARQL and monthly N-Triples dumps remain. The search is a SPARQL full-text (luc:term) query with {q} inside a quoted string, so hw.py should strip double quotes from the query. Probe changed 2026-10-17: an ASK query answers XML even at sparql.json, so the probe runs a one-row SELECT.",
-      "checked": "2026-10-17",
-      "research": "R-20261017-4"
+      "notes": "Relaunched 2026-12-07 on data.getty.edu in the Linked Art model, now CC0; the old vocab.getty.edu/sparql.json is gone (404) and the luc:term full-text search with it. The search matches one whole term exactly, capitals included, in any language or historical form (Londinium finds London). AAT object terms are plural: gladii, cuirasses. No rows means try the plural or the full name, not that the concept is missing. Substring filters over TGN or ULAN time out. The result URL says which vocabulary (aat, tgn, ulan); add .json for the record. Full JSON-LD and CSV downloads are announced.",
+      "checked": "2026-12-21",
+      "research": "R-20261221-1"
     },
     {
       "id": "owid",
@@ -669,7 +668,7 @@
         "url": "https://data.persee.fr/sparql?query=ASK%7B%7D&format=json",
         "expect": 200
       },
-      "notes": "SPARQL at data.persee.fr (an ASK answered JSON on 2026-10-17) and OAI-PMH at oai.persee.fr/oai. No keyword search endpoint, so link-out for the generic search.",
+      "notes": "SPARQL at data.persee.fr (an ASK answered JSON on 2026-10-17) and OAI-PMH at oai.persee.fr/oai. No keyword search endpoint, so link-out for the generic search. The SPARQL endpoint answered 503 on every try on 2026-12-21 while www.persee.fr was up.",
       "checked": "2026-10-17",
       "research": "R-20261017-7"
     },
@@ -3089,7 +3088,7 @@
     {
       "id": "getty-xml",
       "name": "Getty Vocabularies XML web services",
-      "reason": "Discontinued; final XML sets drawn 2026-01-30. SPARQL and N-Triples remain (getty-vocab).",
+      "reason": "Discontinued; final XML sets drawn 2026-01-30. The service was rebuilt 2026-12-07 (getty-vocab).",
       "date": "2026-10-17"
     },
     {

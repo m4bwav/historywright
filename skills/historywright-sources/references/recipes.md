@@ -18,6 +18,9 @@ pattern saves a step; retire it when `hw.py probe` or a run shows it broken.
   `timeValue` is XSD (year 0, converted to Gregorian): read the date from `hw.py wd claims`, use SPARQL to find
   items.
 - Scholarly articles live in the split graph: `hw.py wd sparql "<query>" --scholarly`.
+- `wd sparql` uses WDQS v2 (checked 2026-12-21: the query above gives the same four rows on v1 and v2). The label
+  service and standard prefixes work as before. `wikibase:mwapi`, `wikibase:around` and query hints do not: rewrite
+  the query, or pass `--v1` until the old service ends in June 2027. Rows without ORDER BY come in another order.
 - Discover IDs before writing SPARQL; never invent a QID or a property (the official Wikidata MCP's rule).
 
 ## Wikipedia footnotes (checked 2026-10-17)

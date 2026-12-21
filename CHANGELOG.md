@@ -21,6 +21,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Changes
 
+### C-20261221-1 · 2026-12-21 · Getty search works again; Wikidata SPARQL moves to the new service
+- because: R-20261221-1, R-20261221-2
+- files: skills/historywright-sources/references/registry.json (getty-vocab, wikidata, wdqs scholarly, persee), skills/historywright-sources/references/recipes.md (Wikidata), skills/historywright/scripts/hw.py, hw_sources.py and hw_net.py, skills/historywright/references/cli.md, tests/test_hw.py
+- `hw.py src getty-vocab` queries the relaunched endpoint with an exact term match, and quotes in the search text are dropped. `hw.py wd sparql` uses WDQS v2, names the endpoint in its answer and warns on Blazegraph-only syntax; `--v1` reaches the old service until June 2027. Not released yet.
+
 ### C-20261205-1 · 2026-12-05 · Budget counts only read text (0.8.1)
 - because: user request (yellow size rows came from scripts and content that never enter the model's context)
 - files: scripts/budget.py
