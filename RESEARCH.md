@@ -84,6 +84,7 @@ Practice:
 Testing:
 
 - `code.claude.com/docs/en/plugin-evals` (graders, mocks, sandbox) and agentskills.io evaluating-skills
+- arXiv API at `https://export.arxiv.org/api/query` (follow redirects and parse the XML; the `http://` address returns an empty body, which is not "no results"): `abs:"citation verification"`, `abs:historians AND abs:"language models"`, by date
 - `site:arxiv.org citation verification OR "fact check" deep research agent <year>`; `"conflicting sources" QA benchmark <year>`
 - SimpleQA Verified and FACTS leaderboards on Kaggle; promptfoo factuality, Inspect `model_graded_fact`, DeepEval faithfulness docs
 - `path:SKILL.md wikidata OR historian evals` on GitHub (kltng's evals.json is the model)
@@ -107,9 +108,9 @@ Best sources (primary first): the Wikimedia API changelog and rate-limit pages, 
 - Applied: C-20261221-1
 
 ### R-20261221-3 · 2026-12-21 · Quiet: other endpoints, tooling, practice, testing
-- Summary: 38 of 42 probes passed on the first run and 39 on the second. Semantic Scholar answered 429 (its known shared pool), EDGAR answered 500 once and then passed, and Persée's SPARQL endpoint answered 503 every time while its website was up. The Wikimedia changelog's November 2026 section is empty. New MCP servers for Wikidata, OpenAlex and Europeana are small and unproven; kltng/humanities-skills, wmde/WikidataMCP and zotero-mcp are alive and not archived. Practice: the search found no new incident or guideline beyond invented archive references, already covered. Testing: an arXiv search for history benchmarks and citation checks since 2026-11-20 returned nothing.
-- Track: tooling (practice and testing quiet)
-- Sources: https://www.mediawiki.org/wiki/Wikimedia_APIs/Changelog, https://registry.modelcontextprotocol.io/v0/servers?search=wikidata, https://www.scientificamerican.com/article/ai-slop-is-spurring-record-requests-for-imaginary-journals/ (search result only)
+- Summary: 38 of 42 probes passed on the first run and 39 on the second. Semantic Scholar answered 429 (its known shared pool), EDGAR answered 500 once and then passed, and Persée's SPARQL endpoint answered 503 every time while its website was up. The Wikimedia changelog's November 2026 section is empty. New MCP servers for Wikidata, OpenAlex and Europeana are small and unproven; kltng/humanities-skills, wmde/WikidataMCP and zotero-mcp are alive and not archived. Practice: the search found no new incident or guideline beyond invented archive references, already covered. Testing (arXiv since 2026-11-20, abstracts read): Mabillon, an agent that zooms in and re-checks its transcription of printed sources, beat one call of the same model in 2 of 12 comparisons, both where the single call had plainly failed, and otherwise cost 1.97 to 9.35 times as much for no significant gain; choice of model mattered more. VeriCite sorts wrong citations into nine kinds and finds the benefit of thinking mostly in naming the kind, not in telling right from wrong. A claim-verification benchmark finds that retrieving more passages does not reliably help. HistCaliper builds source-grounded idea graphs from Chinese and Latin classics. None changes a step here.
+- Track: tooling, testing (practice quiet)
+- Sources: https://www.mediawiki.org/wiki/Wikimedia_APIs/Changelog, https://registry.modelcontextprotocol.io/v0/servers?search=wikidata, https://www.scientificamerican.com/article/ai-slop-is-spurring-record-requests-for-imaginary-journals/ (search result only), https://arxiv.org/abs/2612.11774, https://arxiv.org/abs/2611.38957, https://arxiv.org/abs/2612.14537, https://arxiv.org/abs/2612.24578
 - Magnitude: 0
 - Applied: registry note on Persée
 
