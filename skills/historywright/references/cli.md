@@ -15,7 +15,7 @@ command.
 | `wd search "<name>" [--lang en] [--limit 7]` | Wikidata items for a name (QID, label, description) |
 | `wd claims <QID> [--prop P569,P570]` | every statement with rank, decoded date (calendar, precision, EDTF, JDN range, flags), qualifiers, references; notes on disputes and unreferenced values |
 | `wd entity <QID>` | label, description, aliases, Wikipedia titles; proves a QID exists |
-| `wd sparql "<query or file>" [--scholarly]` | WDQS main or scholarly graph; warns on `wdt:` with time properties |
+| `wd sparql "<query or file>" [--scholarly] [--v1]` | WDQS v2 (QLever), main or scholarly graph; `--v1` uses the old Blazegraph service until June 2027; warns on `wdt:` with time properties and on Blazegraph-only syntax |
 | `wp summary "<Title>"` | extract and the article's QID (finder only) |
 | `wp refs "<Title>" [--near "<phrase>"] [--limit 40]` | the footnotes (text, links, DOIs, ISBNs), or only those cited in the sentence holding the phrase |
 | `wp search "<query>"`, `wp assess "<Title>"` | article search; quality class and redirects |

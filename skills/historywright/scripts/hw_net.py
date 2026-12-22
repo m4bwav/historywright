@@ -26,6 +26,7 @@ REGISTRY_PATH = SKILLS / "historywright-sources" / "references" / "registry.json
 # Documented limits, used when the registry has no entry for a host (seconds between requests).
 DEFAULT_PACE = {
     "www.wikidata.org": 0.35, "query.wikidata.org": 1.0, "query-scholarly.wikidata.org": 1.0,
+    "query-next.wikidata.org": 1.0, "query-scholarly-next.wikidata.org": 1.0,
     "en.wikipedia.org": 0.35, "commons.wikimedia.org": 0.35,
     "api.openalex.org": 0.2, "api.crossref.org": 0.2, "www.loc.gov": 3.0,
     "whgazetteer.org": 0.2, "pleiades.stoa.org": 1.0, "chgis.hudci.org": 1.0,

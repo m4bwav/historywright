@@ -13,9 +13,9 @@
   "source": null,
   "topic": "Answering history questions from sources, not model memory: where historical answers live (structured data, gazetteers, libraries, archives, scholarship, museums) and how to query them; dates and calendars in code; citation verification; research packs for 3D and video",
   "tier": "moderate",
-  "interval_days": 30.0,
-  "last_checked": "2026-11-20",
-  "next_due": "2026-12-20",
+  "interval_days": 20.0,
+  "last_checked": "2026-12-21",
+  "next_due": "2027-01-08",
   "verify_at_use": false,
   "volatile_claims": [],
   "contradiction": null,
@@ -38,12 +38,18 @@
       "m": 0.2,
       "interval_after": 30.0,
       "note": "WDQS QLever migration active, OAuth2 attribution change; cost: searches 4 · fetches 2 · tool calls 8"
+    },
+    {
+      "date": "2026-12-21",
+      "m": 0.5,
+      "interval_after": 20.0,
+      "note": "Getty Vocabularies relaunch broke our search, fixed; WDQS v2 adopted (v1 ends 2027-06-30); cost: searches 19 · fetches 19 plus about 35 test queries and 2 probe runs of 42 · tool calls 17"
     }
   ],
   "counts": {
     "learnings": 0,
     "changes": 0,
-    "research": 1,
+    "research": 2,
     "tests": 1
   },
   "consolidate_every": 25,

@@ -9,7 +9,7 @@ Topic: answering history questions from sources, not model memory; a source regi
 - **Where answers live.** Wikidata is the best structured route for who, when and with whom. Read its full statements (precision, calendar model, rank, qualifiers P1480, P1319, P1326) and cite the references on them. Never cite the truthy `wdt:` value alone: it hides disputed alternatives.
 - **Wikipedia** is a finder and a QID lookup (REST summary gives `wikibase_item`). Cite the sources beneath it, never the article. None of the routing articles (outlines, timelines, lists) is featured or good. (R-20261017-2, -3)
 - **Places**: Pleiades (daily dump, per-place JSON, CC BY), CHGIS TGAZ for China, PeriodO for period definitions (CC0) and Cliopatria for dated polity borders (CC BY 4.0, with QIDs) are open and current. World Historical Gazetteer needs a free token and has a daily quota. (R-20261017-4)
-- **Access is moving fast.** Wikimedia now rate-limits clients without a contact User-Agent to 10 requests a minute. The Wikidata Query Service is split into main and scholarly graphs. OpenAlex runs on keys and a daily budget. Since 2024 the Met, Rijksmuseum, Getty, Chronicling America, HathiTrust, JSTOR (Constellate), Trove and NARA all retired or moved APIs, and ctext went subscription-only. Bot walls block many heritage sites; documented JSON APIs mostly answer. A scripted endpoint probe is worth more than prose about endpoints. (R-20261017-5, -6, -7)
+- **Access is moving fast.** Wikimedia now rate-limits clients without a contact User-Agent to 10 requests a minute. The Wikidata Query Service is split into main and scholarly graphs and is moving from Blazegraph to QLever (v1 ends 2027-06-30). OpenAlex runs on keys and a daily budget. Since 2024 the Met, Rijksmuseum, Getty, Chronicling America, HathiTrust, JSTOR (Constellate), Trove and NARA all retired or moved APIs (Getty's vocabularies again on 2026-12-07), and ctext went subscription-only. Bot walls block many heritage sites; documented JSON APIs mostly answer. A scripted endpoint probe is worth more than prose about endpoints. (R-20261017-5, -6, -7)
 - **Images for packs**: the CC0 open-access APIs (Met v1.1, Cleveland, Art Institute of Chicago, Getty, Smithsonian, Rijksmuseum) are reliable. They are thin on late-Republican Roman military gear, so a Roman legionary pack leans on Wikimedia Commons and Europeana with per-file licences. British Museum and Science Museum images are non-commercial. (R-20261017-8)
 - **Regional coverage is uneven.** China is well served. India, Africa and Latin America have browse-only national archives, so answers there rest on scholarship and Wikidata references and should say so. (R-20261017-6)
 - **Dates must be computed, not recalled.**
@@ -37,14 +37,14 @@ Topic: answering history questions from sources, not model memory; a source regi
 
 ## Open questions
 
-- Do hw.py's SPARQL queries run unchanged on the QLever Wikidata endpoint? WDQS cutover date still unannounced (R-20261120-1).
+- Resolved 2026-12-21 (R-20261221-2): hw.py's SPARQL runs unchanged on WDQS v2 (QLever). Drop `--v1` after 2027-06-30.
 - Resolved 2026-10-17 (R-20261017-26): WHG's `suggest/entity?prefix=` and `api/index/?name=` answer with a Bearer token; `api/places/` is 404. Current docs re-read 2026-10-18 (R-20261018-4).
 - Resolved 2026-10-17: the DILA Time Authority data is CC BY-SA 3.0 Unported (COPYING.rst in github.com/DILA-edu/Authority-Databases; the site footer says CC BY-SA 2.5 Taiwan). hw.py may download it on demand and build the table locally, with attribution. kltng/calendar_converter's repository has no licence, so do not fetch its prebuilt db.
 - Resolved 2026-10-17 (R-20261017-25): `action=parse` HTML gives every footnote as `<li id="cite&#95;note-...">` with a `reference-text` span; `hw.py wp refs --near` maps a sentence to its footnotes. Parsoid untested.
 - Resolved 2026-10-18 (R-20261018-4): Seshat Public Data is CC BY-SA 4.0, commercial use allowed. WHG's current docs were re-read: limits unchanged.
 - Resolved 2026-11-01 (R-20261101-1): an honest User-Agent clears neither Gallica nor QDL (Cloudflare); DPLA's 403 is a missing key; HathiTrust answers.
 - Islamic AH conversion beyond tabular, Japanese nengō before 1873, the Wanli reign figure, current CMOS edition, Smithsonian Human Origins terms, Paris Musées and National Palace Museum image terms: unsearched (budget ran out).
-- Is the IntCal20 successor out (hoped 2026–2027)?
+- Is the IntCal20 successor out (hoped 2026–2027)? Not found on 2026-12-21.
 - Causal (why, how) questions: Booth, Colomb and Williams (ch. 10) say a causal claim should name the other causes, rank them and answer the best counterexample. Not adopted on 2026-11-13 (owner verdict: not now); revisit if why and how questions come into scope. (R-20261113-1)
 - The exact r/AskHistorians AI rule text (reddit is blocked to the fetcher; use RSS).
 
@@ -84,6 +84,7 @@ Practice:
 Testing:
 
 - `code.claude.com/docs/en/plugin-evals` (graders, mocks, sandbox) and agentskills.io evaluating-skills
+- arXiv API at `https://export.arxiv.org/api/query` (follow redirects and parse the XML; the `http://` address returns an empty body, which is not "no results"): `abs:"citation verification"`, `abs:historians AND abs:"language models"`, by date
 - `site:arxiv.org citation verification OR "fact check" deep research agent <year>`; `"conflicting sources" QA benchmark <year>`
 - SimpleQA Verified and FACTS leaderboards on Kaggle; promptfoo factuality, Inspect `model_graded_fact`, DeepEval faithfulness docs
 - `path:SKILL.md wikidata OR historian evals` on GitHub (kltng's evals.json is the model)
@@ -91,6 +92,27 @@ Testing:
 Best sources (primary first): the Wikimedia API changelog and rate-limit pages, Wikidata Help:Dates and the WDQS graph-split page, each source's own API docs, live API calls (cheap and decisive), the MCP registry and skills.sh APIs, GitHub's API, Humphries' substack, arXiv HTML. Sources that proved noisy: API directories (apis.io, jentic, publicapi.dev, freeapihub), arXiv mirrors (themoonlight, alphaxiv, catalyzex), quote sites, SEO listicles; searches naming Devereaux without `site:acoup.blog`. Fetch-refused (route through fetchwright if needed): Britannica, GatesNotes, developer.nytimes.com, open-platform.theguardian.com, si.edu, pro.europeana.eu, Trove, glam-workbench.net.
 
 ## Findings log
+
+### R-20261221-1 · 2026-12-21 · Getty Vocabularies relaunched on a new endpoint; our search was dead
+- Summary: `hw.py probe` reported getty-vocab gone (404). Getty relaunched AAT, TGN and ULAN on 2026-12-07 at data.getty.edu, in the Linked Art model and under CC0 (ODC-By before). The old `sparql.json` address and its full-text search are gone. On the new SPARQL endpoint an exact match on a term answers in about 0.3 s across all three vocabularies and in any language or historical form; substring filters took 9 to 37 s on some queries and timed out at 70 s on most TGN and ULAN ones. The registry row now uses the exact match. Trade-off: "helmet" finds nothing, because AAT's term is "helmets (protective wear)".
+- Track: subject
+- Sources: https://data.getty.edu/vocabularies/docs/, https://groups.google.com/g/gettyvocablod/c/GCXMd5pubY4 (search result only)
+- Magnitude: 0.5
+- Applied: C-20261221-1
+
+### R-20261221-2 · 2026-12-21 · Wikidata Query Service v2 (QLever) is live; v1 ends 2027-06-30
+- Summary: v2 opened to everyone on 2026-11-23 at query-next.wikidata.org and query-scholarly-next.wikidata.org. v1 performance will degrade from February 2027 and the service stops on 2027-06-30. The label service, named subqueries and automatic prefixes work in v2; `wikibase:mwapi` and `wikibase:decodeURI` do not, and geospatial services, query hints, `bd:slice` and `bd:sample` need rewriting. Tested: the recipe's Caesar query returns the same four rows on both, a count of battles is 18,877 on both, and a label-service query runs on both. Provisional limits are about 18 queries at once and 240 requests a minute.
+- Track: subject
+- Sources: https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update, https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate
+- Magnitude: 0.5
+- Applied: C-20261221-1
+
+### R-20261221-3 · 2026-12-21 · Quiet: other endpoints, tooling, practice, testing
+- Summary: 38 of 42 probes passed on the first run and 39 on the second. Semantic Scholar answered 429 (its known shared pool), EDGAR answered 500 once and then passed, and Persée's SPARQL endpoint answered 503 every time while its website was up. The Wikimedia changelog's November 2026 section is empty. New MCP servers for Wikidata, OpenAlex and Europeana are small and unproven; kltng/humanities-skills, wmde/WikidataMCP and zotero-mcp are alive and not archived. Practice: the search found no new incident or guideline beyond invented archive references, already covered. Testing (arXiv since 2026-11-20, abstracts read): Mabillon, an agent that zooms in and re-checks its transcription of printed sources, beat one call of the same model in 2 of 12 comparisons, both where the single call had plainly failed, and otherwise cost 1.97 to 9.35 times as much for no significant gain; choice of model mattered more. VeriCite sorts wrong citations into nine kinds and finds the benefit of thinking mostly in naming the kind, not in telling right from wrong. A claim-verification benchmark finds that retrieving more passages does not reliably help. HistCaliper builds source-grounded idea graphs from Chinese and Latin classics. None changes a step here.
+- Track: tooling, testing (practice quiet)
+- Sources: https://www.mediawiki.org/wiki/Wikimedia_APIs/Changelog, https://registry.modelcontextprotocol.io/v0/servers?search=wikidata, https://www.scientificamerican.com/article/ai-slop-is-spurring-record-requests-for-imaginary-journals/ (search result only), https://arxiv.org/abs/2612.11774, https://arxiv.org/abs/2611.38957, https://arxiv.org/abs/2612.14537, https://arxiv.org/abs/2612.24578
+- Magnitude: 0
+- Applied: registry note on Persée
 
 ### R-20261120-1 · 2026-11-20 · Refresh: WDQS QLever migration active; OAuth 2 attribution change
 - Summary: Wikidata Query Service Days 2026 (Oct 17-23) covered the move from Blazegraph to QLever with tool-migration help; no cutover date or final endpoint announced, today's endpoints unchanged. Wikimedia APIs changelog (Oct 2026): OAuth 2 client-credential requests from apps registered on or after 2026-10-19 now count against the registering user (matters only if hw.py uses a token); beta Attribution API breaking changes do not touch historywright. Tooling: Wikidata:MCP project page and wb-mcp.wmcloud.org for other Wikibases (note). Testing: HistBench published at ICML 2026 (best agent 27.54% pass@1); no benchmark for citation hallucination in history answers. OpenAlex key and Crossref Event Data shutdown re-confirmed. Practice quiet.
