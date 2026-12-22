@@ -7,9 +7,10 @@ Write an entry the moment a real signal happens: a user correction, the same err
 ## Active
 
 ### L-015 · 2026-12-20 · OpenAlex misses most US dissertations; department alumni lists and university repositories have them
-- Trigger: 2026-12-20, looking up a person's 2011 classics PhD: no record in the OpenAlex mirror or API under any name form or the title; the University of Florida classics alumni page gave title, year and advisor, and UF Digital Collections held the full PDF.
+- Trigger: 2026-12-20: a PhD thesis from the University of Florida had no record in the OpenAlex mirror or API under any form of the name or the title. The department's alumni page gave title, year and advisor, and UF Digital Collections held the full PDF.
 - Hypothesis: theses reach OpenAlex only through repositories that feed it; ProQuest-only and many university theses are absent.
 - Rule: for a dissertation, ask or find the school and field first, then check the department's PhD alumni or dissertation list, the university repository and WorldCat; never cite an OpenAlex miss as proof a thesis does not exist. A thesis found this way is a scholarly source like any other.
+- Evidence: that search, 2026-12-20
 - Scope: historywright-sources
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-12-20
 
@@ -101,7 +102,7 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Scope: skill
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-17
 
-### L-005 · 2026-10-18 · "Who ruled X exactly N years ago" in early South Asia has several answers that depend on an era's start year
+### L-016 · 2026-10-18 · "Who ruled X exactly N years ago" in early South Asia has several answers that depend on an era's start year
 - Trigger: "who ruled India exactly 2,000 years ago" (AD 26). The era outline went straight from the Maurya to the Gupta, so it gave no route for 185 BCE to 320 CE; Gondophares' accession (Takht-i-Bahi: year 26 of his reign = year 103 of an era) falls in AD 21 or AD 32 depending on whether the Azes era began 58/57 or 47/46 BCE.
 - Hypothesis: early Indian kings are dated by inscriptions in regional eras, and the start years of those eras are disputed; one date question becomes two or three answers, and "India" was not one realm.
 - Rule: answer by region (north-west, Mathura, Deccan, south), compute each era reading in code, and give each reading's answer with the scholar who holds it.
@@ -109,7 +110,7 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Scope: skill
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-18
 
-### L-004 · 2026-10-18 · A wrong year in Crossref is not a blended reference; Brill PDFs sit behind a bot check
+### L-017 · 2026-10-18 · A wrong year in Crossref is not a blended reference; Brill PDFs sit behind a bot check
 - Trigger: `hw.py doi 10.5617/ao.5339 --year 2009` said "blended or wrong reference" because Crossref gives 1970 for Falk and Bennett, while the PDF's masthead prints "Acta Orientalia 2009: 70". OpenAlex repeats the 1970. Separately, an OpenAlex `oa_url` on brill.com returned an AWS WAF "Human Verification" page instead of the PDF.
 - Hypothesis: some journals deposited back issues with a placeholder year; registry metadata is not the printed record. Brill guards downloads against scripts.
 - Rule: when title and author match and only the year differs, read the year printed on the work before rejecting it (`match_record` now says so); treat a brill.com download as unreadable and look for another copy.
