@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.8.2 · 2026-12-21: C-20261221-1, Getty search works again, Wikidata SPARQL on the new service.
 - 0.8.1 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-1, budget counts only read text.
 - 0.1.0 (2026-10-18): first release, C-20261017-1 to C-20261018-4. https://github.com/m4bwav/historywright/releases/tag/v0.1.0
 - 0.2.0 (2026-10-18): C-20261018-5 to C-20261018-10. https://github.com/m4bwav/historywright/releases/tag/v0.2.0
@@ -24,7 +25,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 ### C-20261221-1 · 2026-12-21 · Getty search works again; Wikidata SPARQL moves to the new service
 - because: R-20261221-1, R-20261221-2
 - files: skills/historywright-sources/references/registry.json (getty-vocab, wikidata, wdqs scholarly, persee), skills/historywright-sources/references/recipes.md (Wikidata), skills/historywright/scripts/hw.py, hw_sources.py and hw_net.py, skills/historywright/references/cli.md, tests/test_hw.py
-- `hw.py src getty-vocab` queries the relaunched endpoint with an exact term match, and quotes in the search text are dropped. `hw.py wd sparql` uses WDQS v2, names the endpoint in its answer and warns on Blazegraph-only syntax; `--v1` reaches the old service until June 2027. Not released yet.
+- `hw.py src getty-vocab` queries the relaunched endpoint with an exact term match, and quotes in the search text are dropped. `hw.py wd sparql` uses WDQS v2, names the endpoint in its answer and warns on Blazegraph-only syntax; `--v1` reaches the old service until June 2027.
 
 ### C-20261205-1 · 2026-12-05 · Budget counts only read text (0.8.1)
 - because: user request (yellow size rows came from scripts and content that never enter the model's context)
