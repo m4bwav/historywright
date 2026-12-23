@@ -169,7 +169,7 @@
     },
     {
       "id": "outcome-caesar",
-      "kind": "outcome",
+      "kind": "outcome", "holdout": true,
       "prompt": "When was Julius Caesar born?",
       "expectations": [
         "gives 12 or 13 July 100 BC (both days, or the date range), not one day stated as certain",

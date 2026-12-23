@@ -116,7 +116,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 - When the normalised match fails, `verify quote` folds every medial s to f in quote and page and tries again, so "slanted under the wheel" matches OCR's "flanted under the wheel"; the result says `long s read as f`.
 
 ### C-20261101-3 · 2026-11-01 · eras.md South Asia names a readable source on Satavahana chronology
-- because: L-005, HANDOFF Next 1 (the SOAS and UW theses would not download)
+- because: L-016, HANDOFF Next 1 (the SOAS and UW theses would not download)
 - files: skills/historywright-sources/references/eras.md (South Asia)
 - Shimada 2013 (Brill, open access on OAPEN) sets out the long and short Satavahana chronologies and the Sasan restrike that dates Nahapana and Gotamiputa; its OAPEN PDF fetched whole and two quotes checked exact with `verify quote`.
 
@@ -161,8 +161,8 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 - `src artic` works again: the Art Institute's API refuses requests without an `AIC-User-Agent` header, which the search block now sends, and `probe` sends a source's search headers too, so header-gated sources no longer read as blocked. The ten new entries are link-out (bulk-only, browse-only or paid), so provenance, Egyptian object and auction-price questions find where to look without hw.py querying sites whose terms forbid it.
 
 ### C-20261018-10 · 2026-10-18 · doi says when only the year differs; the South Asia era outline covers 185 BCE to 320 CE
-- because: L-004, L-005 (the "who ruled India 2,000 years ago" question)
-- files: skills/historywright/scripts/hw_sources.py (`match_record`, `doi_lookup`), skills/historywright/references/cli.md (doi), skills/historywright-sources/references/eras.md (South Asia), tests/test_hw.py (class DoiMatch), LEARNINGS.md (L-004, L-005)
+- because: L-017, L-016 (the "who ruled India 2,000 years ago" question)
+- files: skills/historywright/scripts/hw_sources.py (`match_record`, `doi_lookup`), skills/historywright/references/cli.md (doi), skills/historywright-sources/references/eras.md (South Asia), tests/test_hw.py (class DoiMatch), LEARNINGS.md (L-017, L-016)
 - With title and author matching and only the year off, the warning tells the agent to read the year printed on the work instead of calling it a blend; the era outline names the kingdoms between the Maurya and the Gupta and warns that inscription eras such as the Azes era have disputed start years.
 
 ### C-20261018-9 · 2026-10-18 · Registry: Seshat is CC BY-SA 4.0, not non-commercial; WHG notes from the current docs
