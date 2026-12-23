@@ -520,11 +520,11 @@ def build():
     p.add_argument("--version", action="version", version=VERSION)
     sp = p.add_subparsers(dest="cmd", required=True)
 
-    x = sp.add_parser("doctor")
+    x = sp.add_parser("doctor", help="what works here: Python, home folder, contact, keys, date tables, registry")
     x.add_argument("--net", action="store_true")
     x.set_defaults(fn=cmd_doctor)
 
-    x = sp.add_parser("wd")
+    x = sp.add_parser("wd", help="Wikidata: full statements with precision, calendar, rank and references")
     x.add_argument("sub", choices=["search", "claims", "entity", "sparql"])
     x.add_argument("value")
     x.add_argument("--prop", help="comma list, e.g. P569,P570")
@@ -534,7 +534,7 @@ def build():
     x.add_argument("--v1", action="store_true", help="the old Blazegraph service, until June 2027")
     x.set_defaults(fn=cmd_wd)
 
-    x = sp.add_parser("wp")
+    x = sp.add_parser("wp", help="Wikipedia as a finder: the item behind a title, the references under a sentence")
     x.add_argument("sub", choices=["summary", "refs", "search", "assess"])
     x.add_argument("value")
     x.add_argument("--near", help="only references cited in the sentence holding this phrase")
@@ -542,7 +542,7 @@ def build():
     x.add_argument("--limit", type=int, default=40)
     x.set_defaults(fn=cmd_wp)
 
-    x = sp.add_parser("place")
+    x = sp.add_parser("place", help="where a place was: Pleiades, CHGIS, World Historical Gazetteer, Wikidata")
     x.add_argument("sub", choices=["search", "pleiades"])
     x.add_argument("value")
     x.add_argument("--source", default="auto", choices=["auto", "pleiades", "chgis", "whg", "wikidata", "ohm"])
@@ -550,7 +550,7 @@ def build():
     x.add_argument("--limit", type=int, default=5)
     x.set_defaults(fn=cmd_place)
 
-    x = sp.add_parser("oa")
+    x = sp.add_parser("oa", help="OpenAlex: search the scholarship")
     x.add_argument("sub", choices=["search"])
     x.add_argument("value")
     x.add_argument("--page", type=int, default=1)
@@ -558,21 +558,21 @@ def build():
     x.add_argument("--filter")
     x.set_defaults(fn=cmd_oa)
 
-    x = sp.add_parser("doi")
+    x = sp.add_parser("doi", help="look a DOI up in Crossref, then OpenAlex, and say whether each detail matches")
     x.add_argument("doi")
     x.add_argument("--title")
     x.add_argument("--author")
     x.add_argument("--year")
     x.set_defaults(fn=cmd_doi)
 
-    x = sp.add_parser("src")
+    x = sp.add_parser("src", help="search any source of the registry that answers in JSON: museums, libraries, archives")
     x.add_argument("id")
     x.add_argument("query")
     x.add_argument("--limit", type=int, default=10)
     x.add_argument("--detail", type=int, default=0, help="fetch the detail record for the first N results")
     x.set_defaults(fn=cmd_src)
 
-    x = sp.add_parser("cal")
+    x = sp.add_parser("cal", help="dates in code: Julian and Gregorian, BCE, old and new style, Islamic, East Asian eras")
     x.add_argument("sub", choices=["date", "jdn", "span", "era", "cjk", "setup"])
     x.add_argument("value", nargs="?", default="")
     x.add_argument("value2", nargs="?", default="")
@@ -582,13 +582,13 @@ def build():
     x.add_argument("--force", action="store_true")
     x.set_defaults(fn=cmd_cal)
 
-    x = sp.add_parser("cache")
+    x = sp.add_parser("cache", help="answers already researched, with sources and retrieval dates")
     x.add_argument("sub", choices=["get", "put", "list"])
     x.add_argument("value", nargs="?", default="")
     x.add_argument("--max-age", type=float)
     x.set_defaults(fn=cmd_cache)
 
-    x = sp.add_parser("verify")
+    x = sp.add_parser("verify", help="check a URL, quote, DOI, Wikidata id, sources.json or a whole answer")
     x.add_argument("sub", choices=["url", "quote", "doi", "qid", "sources", "answer"])
     x.add_argument("values", nargs="*")
     x.add_argument("--url")
@@ -602,14 +602,14 @@ def build():
     x.add_argument("--any-url", action="store_true", help="sources: do not require each URL in the fetch log")
     x.set_defaults(fn=cmd_verify)
 
-    x = sp.add_parser("fetch")
+    x = sp.add_parser("fetch", help="read a page, keep its text in the run's page store and find terms in it")
     x.add_argument("url")
     x.add_argument("--find", action="append", help="a word or phrase to count and show in context; repeatable; "
                    "pre-1800 long-s spellings are tried too ('shot' as 'fhot')")
     x.add_argument("--refetch", action="store_true")
     x.set_defaults(fn=cmd_fetch)
 
-    x = sp.add_parser("pack")
+    x = sp.add_parser("pack", help="start a research pack, add a reference to it or export its citations")
     x.add_argument("sub", choices=["init", "add-ref", "csl"])
     x.add_argument("dir")
     x.add_argument("--question", default="")
@@ -625,16 +625,16 @@ def build():
     x.add_argument("--size", type=int, default=2000, help="add-ref: IIIF images, long side in pixels (default 2000)")
     x.set_defaults(fn=cmd_pack)
 
-    x = sp.add_parser("validate-pack")
+    x = sp.add_parser("validate-pack", help="check a research pack")
     x.add_argument("dir")
     x.add_argument("--network", action="store_true", help="also re-read every quote and DOI")
     x.set_defaults(fn=cmd_validate_pack)
 
-    x = sp.add_parser("probe")
+    x = sp.add_parser("probe", help="call every registry address, to catch moves between refreshes")
     x.add_argument("--only")
     x.set_defaults(fn=cmd_probe)
 
-    x = sp.add_parser("keys")
+    x = sp.add_parser("keys", help="the optional free keys: which are set, and set one")
     x.add_argument("sub", choices=["status", "openalex", "whg", "contact"])
     x.add_argument("--email")
     x.add_argument("--yes", action="store_true")
@@ -644,7 +644,7 @@ def build():
     x.add_argument("--offline", action="store_true")
     x.set_defaults(fn=cmd_keys)
 
-    x = sp.add_parser("lint")
+    x = sp.add_parser("lint", help="check the source registry and the era outline")
     x.add_argument("--ids", action="store_true")
     x.set_defaults(fn=cmd_lint)
     return p
