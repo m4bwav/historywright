@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.8.3 · 2026-12-22: C-20261222-1, the help explains every command.
 - 0.8.2 · 2026-12-21: C-20261221-1, Getty search works again, Wikidata SPARQL on the new service.
 - 0.8.1 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-1, budget counts only read text.
 - 0.1.0 (2026-10-18): first release, C-20261017-1 to C-20261018-4. https://github.com/m4bwav/historywright/releases/tag/v0.1.0
@@ -21,6 +22,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 - 0.8.0 (2026-11-19): C-20261119-1 and -2. https://github.com/m4bwav/historywright/releases/tag/v0.8.0
 
 ## Changes
+
+### C-20261222-1 · 2026-12-22 · the help explains every command (0.8.3)
+- because: `--help` is what an agent reads first, and it printed bare names there, so what a command does had to be guessed or read from the source
+- files: skills/historywright/scripts/hw.py, tests/test_hw.py, version fields
+- `--help` explains all 16 commands. A test fails when a command has no such line.
 
 ### C-20261221-1 · 2026-12-21 · Getty search works again; Wikidata SPARQL moves to the new service
 - because: R-20261221-1, R-20261221-2
