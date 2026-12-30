@@ -77,6 +77,8 @@ In Claude Code:
     /plugin marketplace add m4bwav/historywright
     /plugin install historywright@historywright
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/historywright`.
+
 As plain skills for any agent that reads Agent Skills, clone the repository and link every folder under `skills/`
 into the agent's skills directory. Keep the three together; the siblings use the hub's `scripts/`.
 
