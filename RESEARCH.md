@@ -93,6 +93,13 @@ Best sources (primary first): the Wikimedia API changelog and rate-limit pages, 
 
 ## Findings log
 
+### R-20270101-1 · 2027-01-01 · Answering for private persons: records, stated ages, empty searches
+- Summary: the skill assumed a person with a Wikidata item. Jennifer Patterson Dondero, Essential Skills for the Occasional Genealogist (2023), gives the working method for the rest: a who with birth, death and place (ch. 1, 7), one plan for one statement that can be true or false with named records (ch. 7, 8), a clash of place and time to separate namesakes (ch. 8), coverage checks before an empty search counts (ch. 3, 8) and a log with the reason for each search (ch. 3). Census days and the loss of the 1890 schedules are from the Census Bureau and the National Archives, and so are names of all free persons from 1850 and the 72-year rule. Tested on two local models without the page: for five stated ages one gave only windows that end before they begin, the other was a day out at each start and two months out at the end of the common window, and one of two said an empty 1910 search made it highly likely that the man was not there; with the page neither did. The arithmetic of `cal born` agreed with a day-by-day count on 36,000 random cases.
+- Track: subject
+- Sources: https://www.archives.gov/research/genealogy/census/about, https://www.census.gov/programs-surveys/decennial-census/decade.1890.html, https://www.census.gov/programs-surveys/decennial-census/decade/1910/about-1910.html, https://www.census.gov/programs-surveys/decennial-census/decade.1920.html, https://bcgcertification.org/ethics-standards/
+- Magnitude: 0.4
+- Applied: C-20270101-1
+
 ### R-20261221-1 · 2026-12-21 · Getty Vocabularies relaunched on a new endpoint; our search was dead
 - Summary: `hw.py probe` reported getty-vocab gone (404). Getty relaunched AAT, TGN and ULAN on 2026-12-07 at data.getty.edu, in the Linked Art model and under CC0 (ODC-By before). The old `sparql.json` address and its full-text search are gone. On the new SPARQL endpoint an exact match on a term answers in about 0.3 s across all three vocabularies and in any language or historical form; substring filters took 9 to 37 s on some queries and timed out at 70 s on most TGN and ULAN ones. The registry row now uses the exact match. Trade-off: "helmet" finds nothing, because AAT's term is "helmets (protective wear)".
 - Track: subject

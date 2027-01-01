@@ -85,6 +85,8 @@ def dila_setup(force=False):
 
 
 def cmd_cal(a):
+    if a.more and a.sub != "born":
+        return fail("cal %s takes no more than two values; put a date with blanks in quotes" % a.sub)
     if a.sub == "setup":
         return out(dila_setup(force=a.force))
     if a.sub == "jdn":
@@ -132,6 +134,14 @@ def cmd_cal(a):
             return fail(str(e))
         return out(dict(ok=True, start=D.date_label(*p1[:3]), end=D.date_label(*p2[:3]),
                         **D.span(p1[:4], p2[:4])))
+    if a.sub == "born":
+        items = [v for v in [a.value, a.value2, *a.more] if v]
+        if not items:
+            return fail("give one or more records: cal born 34@1900-06-01 44@1910-04-15 born:1866")
+        try:
+            return out(dict(ok=True, **D.born(items, a.cal)))
+        except ValueError as e:
+            return fail(str(e))
     if a.sub in ("era", "cjk"):
         return cmd_cjk(a)
     return fail("unknown cal command")
@@ -573,9 +583,11 @@ def build():
     x.set_defaults(fn=cmd_src)
 
     x = sp.add_parser("cal", help="dates in code: Julian and Gregorian, BCE, old and new style, Islamic, East Asian eras")
-    x.add_argument("sub", choices=["date", "jdn", "span", "era", "cjk", "setup"])
+    x.add_argument("sub", choices=["date", "jdn", "span", "born", "era", "cjk", "setup"],
+                   help="born: AGE@DATE... gives the days of birth that stated ages allow")
     x.add_argument("value", nargs="?", default="")
     x.add_argument("value2", nargs="?", default="")
+    x.add_argument("more", nargs="*")
     x.add_argument("--cal", default="auto", choices=["auto", "julian", "gregorian"])
     x.add_argument("--country", help="civil calendar in force: GB, US, RU, SE, FR, GR, JP, CN, KR, TR, ...")
     x.add_argument("--cjk", action="store_true", help="also give concurrent Chinese, Japanese and Korean dates")

@@ -431,6 +431,63 @@ def span(a, b):
             "note": "no year 0 between 1 BC and AD 1; computed on astronomical years" if y1 <= 0 < y2 else None}
 
 
+# harvestwright: book essential-skills-for-the-occasional-genealogist (Dondero, 2023, ch. 1 and 8): a person is told from a namesake by birth and place, so every stated age has to become a birth date
+def born_window(text, cal="auto"):
+    """'34@1900-06-01' (an age in a dated record), '8m@1850-06-01' (months), 'born:1866' (a stated birth): first and last
+    possible day of birth as JDN. Age 34 means the 34th birthday is past and the 35th is not."""
+    m = re.fullmatch(r"(?i)\s*born\s*[:=]\s*(.+)", text)
+    if m:
+        y, mo, d, c, _ = parse_date(m.group(1), cal)
+        if qualifier_of(m.group(1)):
+            raise ValueError("%r is an estimate: leave it out, or give the record it comes from" % text)
+        return span_range(y, mo, d, c)
+    m = re.fullmatch(r"\s*(\d{1,3})\s*([ym]?)\s*@\s*(.+)", text)
+    if not m:
+        raise ValueError("cannot read %r: write AGE@DATE ('34@1900-06-01', '8m@1850-06-01' for months) or 'born:1866'" % text)
+    n, months = int(m.group(1)), m.group(2) == "m"
+    if n > (1500 if months else 125):
+        raise ValueError("%r: nobody reached that age" % text)
+    if qualifier_of(m.group(3)):
+        raise ValueError("%r: the date of the record is an estimate; give the year or month it is sure of" % text)
+    y, mo, d, c, _ = parse_date(m.group(3), cal)
+    first, last = span_range(y, mo, d, c)
+
+    def back(j, k):  # the last day on which somebody who has turned k by day j can be born
+        yy, mm, dd = from_jdn(j, c)
+        total = yy * 12 + mm - 1 - k * (1 if months else 12)
+        yy, mm = total // 12, total % 12 + 1
+        return to_jdn(yy, mm, min(dd, days_in_month(yy, mm, c)), c)
+    return back(first, n + 1) + 1, back(last, n)
+
+
+def born(items, cal="auto"):
+    """Birth windows of several records, and the days that the most of them share."""
+    rows = [(t,) + tuple(born_window(t, cal)) for t in items]
+    day = lambda j: describe_jdn(j)["gregorian" if j >= GREGORIAN_START else "julian"]["iso"]
+    best, sets = 0, []
+    for start in sorted({r[1] for r in rows}):  # a largest overlap always begins where one of the windows begins
+        fit = [i for i, r in enumerate(rows) if r[1] <= start <= r[2]]
+        if len(fit) > best:
+            best, sets = len(fit), []
+        if len(fit) == best:
+            sets.append((start, min(rows[i][2] for i in fit), fit))
+    out = {"records": [{"record": t, "born": [day(a), day(b)]} for t, a, b in rows],
+           "agree": best, "of": len(rows),
+           "windows": [{"born": [day(a), day(b)], "fits": [rows[i][0] for i in fit],
+                        "off": [{"record": t, "days": gap, "years": round(gap / 365.2425, 1) + 0.0}
+                                for i, (t, lo, hi) in enumerate(rows) if i not in fit
+                                for gap in [lo - b if lo > b else hi - a]]} for a, b, fit in sets]}
+    notes = []
+    if best < len(rows):
+        notes.append("off: how much later (+) or earlier (-) that record puts the birth. Stated ages are often a year or "
+                     "two out, so a small gap does not make two people, and a fit does not make one")
+    if len(sets) > 1:
+        notes.append("several windows fit equally many records: the ages alone do not choose")
+    if notes:
+        out["notes"] = notes
+    return out
+
+
 # ---------------------------------------------------------------- EDTF (levels 0 and 1, plus level 2 sets)
 
 _Y = r"-?\d{4}"

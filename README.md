@@ -63,7 +63,7 @@ still work.
 | `place search "<name>"` | Pleiades, CHGIS (China), World Historical Gazetteer, Wikidata coordinates |
 | `oa search`, `doi` | OpenAlex scholarship; Crossref checks that a DOI's title, author and year all match |
 | `src <id> "<query>"` | any registry source with a JSON search: museums, libraries, archives, the Getty vocabularies |
-| `cal date\|span\|jdn\|era\|cjk` | Julian Day Number arithmetic: BCE without a year 0, Julian and Gregorian by country, Old Style, AUC, tabular Islamic, Chinese, Japanese and Korean eras |
+| `cal date\|span\|born\|jdn\|era\|cjk` | Julian Day Number arithmetic: BCE without a year 0, Julian and Gregorian by country, Old Style, AUC, tabular Islamic, Chinese, Japanese and Korean eras; `born` turns stated ages into the birth dates they allow |
 | `verify url\|quote\|doi\|qid\|sources` | URL health (live, dead, likely hallucinated), quote spans against the fetched page, independence between sources, and a warning when a source does not say whether its author asserts, concedes or rejects the passage |
 | `verify answer <draft.md>` | sentences that say people were killed, removed or robbed without saying by whom |
 | `fetch <url> --find "<word>"` | read a page into the run's store and find words in it |
@@ -123,7 +123,7 @@ the registry names them as places to look.
 
 ## Verified (Windows 11, Python 3.14)
 
-- `tests/test_hw.py`: 70 offline tests at 0.8.3 (HTTP from recorded fixtures): the JDN test vectors, BCE spans, Old Style,
+- `tests/test_hw.py`: 73 offline tests at 0.9.0 (HTTP from recorded fixtures): the JDN test vectors, BCE spans, Old Style,
   EDTF, Wikidata decoding of the Caesar statements, quote spans, URL health, independence, the good and bad
   packs, the cache, keys, the registry lint and the DILA table builder.
 - Live runs of 2026-10-17: the Caesar statements above; "April 4, 1975" in Wikipedia's Microsoft article maps to its three
