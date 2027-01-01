@@ -431,6 +431,12 @@ def span(a, b):
             "note": "no year 0 between 1 BC and AD 1; computed on astronomical years" if y1 <= 0 < y2 else None}
 
 
+def no_such_day(text, y, mo, d, cal):
+    """A slip of the pen (31 June, month 13) must not move a window in silence."""
+    if mo and not 1 <= mo <= 12 or mo and d and not 1 <= d <= days_in_month(y, mo, cal):
+        raise ValueError("%r: there is no such day" % text)
+
+
 # harvestwright: book essential-skills-for-the-occasional-genealogist (Dondero, 2023, ch. 1 and 8): a person is told from a namesake by birth and place, so every stated age has to become a birth date
 def born_window(text, cal="auto"):
     """'34@1900-06-01' (an age in a dated record), '8m@1850-06-01' (months), 'born:1866' (a stated birth): first and last
@@ -440,6 +446,7 @@ def born_window(text, cal="auto"):
         y, mo, d, c, _ = parse_date(m.group(1), cal)
         if qualifier_of(m.group(1)):
             raise ValueError("%r is an estimate: leave it out, or give the record it comes from" % text)
+        no_such_day(text, y, mo, d, c)
         return span_range(y, mo, d, c)
     m = re.fullmatch(r"\s*(\d{1,3})\s*([ym]?)\s*@\s*(.+)", text)
     if not m:
@@ -450,6 +457,7 @@ def born_window(text, cal="auto"):
     if qualifier_of(m.group(3)):
         raise ValueError("%r: the date of the record is an estimate; give the year or month it is sure of" % text)
     y, mo, d, c, _ = parse_date(m.group(3), cal)
+    no_such_day(text, y, mo, d, c)
     first, last = span_range(y, mo, d, c)
 
     def back(j, k):  # the last day on which somebody who has turned k by day j can be born
@@ -478,6 +486,9 @@ def born(items, cal="auto"):
                                 for i, (t, lo, hi) in enumerate(rows) if i not in fit
                                 for gap in [lo - b if lo > b else hi - a]]} for a, b, fit in sets]}
     notes = []
+    if cal == "julian" or any(r[1] < GREGORIAN_START for r in rows):
+        notes.append("days before 15 October 1582 are written in the Julian calendar and all later ones in the Gregorian, "
+                     "also when the record is Julian")
     if best < len(rows):
         notes.append("off: how much later (+) or earlier (-) that record puts the birth. Stated ages are often a year or "
                      "two out, so a small gap does not make two people, and a fit does not make one")

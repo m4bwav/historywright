@@ -27,7 +27,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 ### C-20270101-1 · 2027-01-01 · people in no encyclopedia: `cal born` and references/family.md (0.9.0)
 - because: R-20270101-1
 - files: skills/historywright/scripts/hw_dates.py, hw.py (`cal`), skills/historywright/references/family.md (new), references/cli.md, SKILL.md (description, Step 6), README.md, tests/test_hw.py, version fields
-- `hw.py cal born AGE@DATE ...` gives the possible days of birth for each stated age, the days that fit the most records and how far the others are off. The new page covers the question, a statement that can be false, census days, namesakes, searches that found nothing, the search log and what to say at the end. The other `cal` commands now refuse a third value instead of dropping it.
+- `hw.py cal born AGE@DATE ...` gives the possible days of birth for each stated age, the days that fit the most records and how far the others are off. The new page covers the question, a statement that can be false, census days, namesakes, searches that found nothing, the search log and what to say at the end. The other `cal` commands now refuse a third value instead of dropping it. A day that does not exist (31 June, month 13) is refused instead of moving the window, and a note names the calendar when a record is Julian. The page says where enslaved ancestors stand before 1870 and what differs outside the US.
 
 ### C-20261222-1 · 2026-12-22 · the help explains every command (0.8.3)
 - because: `--help` is what an agent reads first, and it printed bare names there, so what a command does had to be guessed or read from the source

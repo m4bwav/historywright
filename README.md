@@ -123,7 +123,7 @@ the registry names them as places to look.
 
 ## Verified (Windows 11, Python 3.14)
 
-- `tests/test_hw.py`: 73 offline tests at 0.9.0 (HTTP from recorded fixtures): the JDN test vectors, BCE spans, Old Style,
+- `tests/test_hw.py`: 74 offline tests at 0.9.0 (HTTP from recorded fixtures): the JDN test vectors, BCE spans, Old Style,
   EDTF, Wikidata decoding of the Caesar statements, quote spans, URL health, independence, the good and bad
   packs, the cache, keys, the registry lint and the DILA table builder.
 - Live runs of 2026-10-17: the Caesar statements above; "April 4, 1975" in Wikipedia's Microsoft article maps to its three

@@ -128,7 +128,8 @@ class Dates(unittest.TestCase):
         self.assertEqual(D.born_window("10@1910"), (day(1899, 1, 2), day(1900, 12, 31)))  # the day of the record is not known
         self.assertEqual(D.born_window("born:1866"), (day(1866, 1, 1), day(1866, 12, 31)))
         self.assertEqual(D.born_window("1@2001-02-28")[1], day(2000, 2, 28))  # born on the 29th: 1 on 1 March or 28 February
-        for bad in ("34", "34@c. 1900", "born:c. 1866", "400@1900", "x@1900"):
+        for bad in ("34", "34@c. 1900", "born:c. 1866", "400@1900", "x@1900",
+                    "34@1900-02-30", "3@1900-06-31", "34@1900-13-01", "born:1866-02-29"):
             with self.assertRaises(ValueError, msg=bad):
                 D.born_window(bad)
 
@@ -141,6 +142,12 @@ class Dates(unittest.TestCase):
                          [("33@1900-06-01", 91), ("70@1920-01-01", -5631)])
         code, d = run("cal", "born", "13@1880-06-01", "12@1880-06-02")
         self.assertNotIn("-0.0", json.dumps(d))
+
+    def test_born_says_which_calendar(self):
+        says = lambda *a: any("Julian" in n for n in run("cal", "born", *a)[1].get("notes", []))
+        self.assertTrue(says("3@1752-08-20", "--cal", "julian"))
+        self.assertTrue(says("5@1584-01-01"))
+        self.assertFalse(says("34@1900-06-01"))
 
     def test_born_errors_and_third_value(self):
         for args in (("born",), ("born", "34"), ("span", "1661", "1722", "1800"), ("date", "12", "July", "1900")):

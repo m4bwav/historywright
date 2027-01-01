@@ -31,6 +31,13 @@ US census ages are as of a fixed day, whatever day the taker came: 1 June in 183
 1 January 1920, 1 April since 1930. Every free person is named from 1850; before that only the head of the household. Most of the
 1890 schedules are lost. The newest open one is 1950 (72-year rule).
 
+Enslaved people stand in the slave schedules of 1850 and 1860 by age, sex and colour under the owner's name, nearly always without
+their own; 1870 is the first census that names them all. So start from 1870, look at the owners nearby in 1860, then at the Freedmen's
+Bureau and Freedman's Bank records and the owner's wills and deeds. An age that fits a nameless row is a hint, never an identification.
+
+Outside the US the census day, its first year with names and its closing period differ: look them up at that country's archive
+before you count. Before a civil register, parish books give baptisms and burials, not births and deaths; a baptism is a latest date of birth.
+
 ## 4. Same name, one person or two
 
 - List every dated fact about each man or woman, one row per record: date, place, age, job, spouse, children, source.
