@@ -1,14 +1,14 @@
 ## installed
-historywright at 078613e from https://codeload.github.com/m4bwav/historywright/zip/078613e2d42251e16b4a570990189a556eef82a4
+historywright at 01c045a from https://codeload.github.com/m4bwav/historywright/zip/01c045ab9318b7d25b8975656e0614eca6f580f1
 
 ## version
-0.6.1
+0.8.3
 [exit 0]
 
 ## doctor
 {
  "ok": true,
- "version": "0.6.1",
+ "version": "0.8.3",
  "checks": {
   "python": "<python>",
   "python_ok": true,
@@ -29,7 +29,7 @@ historywright at 078613e from https://codeload.github.com/m4bwav/historywright/z
   "era_outline": true,
   "dila_table": false,
   "cache_entries": 0,
-  "user_agent": "historywright/0.6.1 (https://github.com/m4bwav/historywright)",
+  "user_agent": "historywright/0.8.3 (https://github.com/m4bwav/historywright)",
   "pdftotext": false,
   "cwd_in_skill_folder": false
  },
@@ -476,7 +476,7 @@ historywright at 078613e from https://codeload.github.com/m4bwav/historywright/z
 {
  "ok": true,
  "title": "Microsoft",
- "references_total": 350,
+ "references_total": 352,
  "url": "https://en.wikipedia.org/wiki/Microsoft",
  "role": "finder: read each reference and cite it, not the article",
  "sentence": "Gates and Allen established Microsoft on April 4, 1975, with Gates as CEO, and Allen suggested the name \"Micro-Soft\", short for micro-computer software.",
@@ -505,7 +505,7 @@ historywright at 078613e from https://codeload.github.com/m4bwav/historywright/z
    "id": "cite_note-8",
    "text": "Allen, Paul (2011). Paul Allen: Idea Man . Penguin Group. p. 91. ISBN 978-0-14-196938-1 .",
    "links": [
-    "https://books.google.com/books?isbn=0141969385"
+    "https://books.google.com/books?isbn=0-14-196938-5"
    ],
    "dois": [],
    "isbns": [
@@ -626,7 +626,7 @@ historywright at 078613e from https://codeload.github.com/m4bwav/historywright/z
  "ok": true,
  "api": "openalex",
  "keyed": false,
- "count": 6569,
+ "count": 8890,
  "page": 1,
  "works": [
   {
@@ -635,24 +635,24 @@ historywright at 078613e from https://codeload.github.com/m4bwav/historywright/z
    "year": 2019,
    "doi": "https://doi.org/10.20381/ruor-23791",
    "type": "dissertation",
-   "cited_by": 0,
+   "cited_by": 1,
    "authors": [
     "Giuseppe L. Ficocelli"
    ],
    "venue": "uO Research (University of Ottawa)",
-   "oa_url": "http://hdl.handle.net/10393/39548"
+   "oa_url": "https://ruor.uottawa.ca/bitstreams/23dafd4d-9d80-4ef0-bfab-fcd4912d6c23/download"
   },
   {
    "id": "https://openalex.org/W635603640",
    "title": "Julius Caesar and the late roman republic in the literature of the late 16th century : with especial reference to Shakespeare's Julius Caesar",
    "year": 1964,
    "doi": null,
-   "type": "book",
-   "cited_by": 0,
+   "type": "dissertation",
+   "cited_by": 1,
    "authors": [
     "Remington Edward. Rose"
    ],
-   "venue": "University Microfilms International eBooks",
+   "venue": null,
    "oa_url": null
   }
  ]
@@ -712,13 +712,12 @@ historywright at 078613e from https://codeload.github.com/m4bwav/historywright/z
 
 ## verify-quote
 {
- "found": true,
- "match": "exact",
- "ok": true,
+ "ok": false,
  "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html",
- "source_text": "fetched now"
+ "found": null,
+ "error": "fetch failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
 }
-[exit 0]
+[exit 1]
 
 ## verify-url
 {
@@ -1297,6 +1296,7 @@ historywright at 078613e from https://codeload.github.com/m4bwav/historywright/z
 ## err-usage
 
 [stderr] usage: hw.py wd [-h] [--prop PROP] [--lang LANG] [--limit LIMIT] [--scholarly]
+                [--v1]
                 {search,claims,entity,sparql} value
 hw.py wd: error: the following arguments are required: value
 [exit 2]
@@ -1376,7 +1376,9 @@ legionary/timeline.json
  "ok": true,
  "pack": "pack-good",
  "problems": [],
- "warnings": []
+ "warnings": [
+  "2 of 2 source(s) have no role (asserted, conceded or rejected): s1, s2"
+ ]
 }
 [exit 0]
 
@@ -1417,7 +1419,9 @@ legionary/timeline.json
   "ref refs/gen.png: file missing",
   "ref refs/gen.png: generated images are not references (label them reconstructions elsewhere)"
  ],
- "warnings": []
+ "warnings": [
+  "3 of 3 source(s) have no role (asserted, conceded or rejected): s1, s2, s3"
+ ]
 }
 [exit 1]
 
@@ -1428,7 +1432,9 @@ legionary/timeline.json
   "s1: https://example.org/caesar-source was not fetched in this run (fetch-log); cite only what was read",
   "s2: https://example.org/badian was not fetched in this run (fetch-log); cite only what was read"
  ],
- "warnings": [],
+ "warnings": [
+  "2 of 2 source(s) have no role (asserted, conceded or rejected): s1, s2"
+ ],
  "quote_checks": [],
  "independent_sources": [
   "s1",
@@ -1442,7 +1448,9 @@ legionary/timeline.json
 {
  "ok": true,
  "problems": [],
- "warnings": [],
+ "warnings": [
+  "2 of 2 source(s) have no role (asserted, conceded or rejected): s1, s2"
+ ],
  "quote_checks": [],
  "independent_sources": [
   "s1",
@@ -1495,7 +1503,7 @@ legionary/timeline.json
  "ok": true,
  "url": "https://en.wikipedia.org/wiki/Ides_of_March",
  "source_text": "fetched now",
- "chars": 15199,
+ "chars": 15165,
  "text_file": "<home>/pages/c6c2680d89960149e41dbb938936af69d830d277.txt",
  "finds": [
   {
@@ -1527,8 +1535,8 @@ legionary/timeline.json
    "call_number": "HABS CONN,1-SILM,1-",
    "contents": "Photo(s): 4 | Measured Drawing(s): 9 | Data Page(s): 4",
    "location": [
-    "fairfield county",
     "connecticut",
+    "fairfield county",
     "silvermine"
    ],
    "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ct/ct0100/ct0117/photos/022529pv.jpg#h=732&w=1024"
@@ -1541,8 +1549,8 @@ legionary/timeline.json
    "contents": "Photo(s): 3",
    "location": [
     "rappahannock county",
-    "sperryville",
-    "virginia"
+    "virginia",
+    "sperryville"
    ],
    "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/va/va0800/va0880/photos/305482pv.jpg#h=1024&w=743"
   }
@@ -1559,7 +1567,9 @@ legionary/timeline.json
   "entity Julius Caesar birth: jdn [1685091, 1685092] falls outside the days '1790/1840' covers [2374845, 2393483]",
   "timeline row 0: interval '1840/1790' ends before it starts"
  ],
- "warnings": []
+ "warnings": [
+  "2 of 2 source(s) have no role (asserted, conceded or rejected): s1, s2"
+ ]
 }
 [exit 1]
 
@@ -1567,7 +1577,9 @@ legionary/timeline.json
 {
  "ok": true,
  "problems": [],
- "warnings": [],
+ "warnings": [
+  "2 of 2 source(s) have no role (asserted, conceded or rejected): s1, s2"
+ ],
  "quote_checks": [
   {
    "source": "s1",
@@ -1611,8 +1623,8 @@ legionary/timeline.json
   "author": null,
   "nc": false,
   "retrieved": "<today>",
-  "sha256": "e1362f728392361e242afb0a584573e4e309cfa00581cf88e11cd1d444da0101",
-  "bytes": 550396,
+  "sha256": "5cba08b0af25a6a0030334c2f5b62c3f62c3457f652266ec813d809de1474c63",
+  "bytes": 550711,
   "iiif": {
    "manifest": "https://iiif.archive.org/iiif/3/youngmillwrightm00evan/manifest.json",
    "canvas": 301,
@@ -1620,6 +1632,100 @@ legionary/timeline.json
    "size": "!2000,2000"
   }
  }
+}
+[exit 0]
+
+## sources-role
+{
+ "ok": true,
+ "problems": [],
+ "warnings": [
+  "1 of 2 source(s) have no role (asserted, conceded or rejected): s2"
+ ],
+ "quote_checks": [
+  {
+   "source": "s1",
+   "claim": "the wheel was 14 ft across",
+   "found": null,
+   "match": "measured",
+   "locator": "Sheet 3 of 7"
+  }
+ ],
+ "independent_sources": [
+  "s1",
+  "s2"
+ ],
+ "corroborated": true
+}
+[exit 0]
+
+## verify-answer
+{
+ "ok": true,
+ "warnings": [
+  {
+   "phrase": "was burned in the spring of 1838",
+   "sentence": "The village was burned in the spring of 1838"
+  },
+  {
+   "phrase": "were seized",
+   "sentence": "Two hundred cattle were seized"
+  }
+ ],
+ "note": "name who did it, or say the actor is unknown"
+}
+[exit 0]
+
+## src-getty
+{
+ "ok": true,
+ "source": "getty-vocab",
+ "name": "Getty Vocabularies (TGN, ULAN, AAT)",
+ "tier": 2,
+ "licence": "CC0",
+ "url": "https://data.getty.edu/vocab/sparql?query=prefix%20crm%3A%20%3Chttp%3A%2F%2Fwww.cidoc-crm.org%2Fcidoc-crm%2F%3E%20prefix%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%20select%20distinct%20%3Fs%20%3Fl%20%7B%20%3Fn%20crm%3AP190_has_symbolic_content%20%22Amphora%22%20.%20%3Fs%20crm%3AP1_is_identified_by%20%3Fn%20%3B%20rdfs%3Alabel%20%3Fl%20%7D%20limit%2010",
+ "count": 2,
+ "results": [
+  {
+   "title": "amphorae (storage vessels)",
+   "url": "http://vocab.getty.edu/aat/300148696",
+   "id": "http://vocab.getty.edu/aat/300148696"
+  },
+  {
+   "title": "Riessner, Stellmacher & Kessel",
+   "url": "http://vocab.getty.edu/ulan/500490024",
+   "id": "http://vocab.getty.edu/ulan/500490024"
+  }
+ ],
+ "mirror_warning": null
+}
+[exit 0]
+
+## wd-sparql
+{
+ "api": "sparql",
+ "graph": "main",
+ "endpoint": "https://query-next.wikidata.org/sparql",
+ "warnings": [],
+ "ok": true,
+ "vars": [
+  "when"
+ ],
+ "rows": [
+  {
+   "when": "-0101-01-01T00:00:00Z"
+  },
+  {
+   "when": "-0099-07-11T00:00:00Z"
+  },
+  {
+   "when": "-0099-07-01T00:00:00Z"
+  },
+  {
+   "when": "-0099-01-01T00:00:00Z"
+  }
+ ],
+ "count": 4
 }
 [exit 0]
 
@@ -1671,7 +1777,7 @@ era name 康熙: 60 years, 10 months, 2 days (22219 days)
 {
  "ok": true,
  "contact": "you@example.com",
- "user_agent": "historywright/0.6.1 (https://github.com/m4bwav/historywright; you@example.com)"
+ "user_agent": "historywright/0.8.3 (https://github.com/m4bwav/historywright; you@example.com)"
 }
 [exit 0]
 

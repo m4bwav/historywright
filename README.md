@@ -58,17 +58,19 @@ still work.
 
 | Command | What it does |
 |---|---|
-| `wd search\|claims\|entity\|sparql` | Wikidata: every statement with rank, calendar, precision, EDTF and day range, qualifiers and references |
+| `wd search\|claims\|entity\|sparql` | Wikidata: every statement with rank, calendar, precision, EDTF and day range, qualifiers and references; SPARQL on the Wikidata Query Service |
 | `wp refs "<Title>" --near "<phrase>"` | the footnotes cited in the sentence that holds the phrase |
 | `place search "<name>"` | Pleiades, CHGIS (China), World Historical Gazetteer, Wikidata coordinates |
 | `oa search`, `doi` | OpenAlex scholarship; Crossref checks that a DOI's title, author and year all match |
-| `src <id> "<query>"` | any registry source with a JSON search: museums, libraries, archives |
+| `src <id> "<query>"` | any registry source with a JSON search: museums, libraries, archives, the Getty vocabularies |
 | `cal date\|span\|jdn\|era\|cjk` | Julian Day Number arithmetic: BCE without a year 0, Julian and Gregorian by country, Old Style, AUC, tabular Islamic, Chinese, Japanese and Korean eras |
-| `verify url\|quote\|doi\|qid\|sources` | URL health (live, dead, likely hallucinated), quote spans against the fetched page, independence between sources |
+| `verify url\|quote\|doi\|qid\|sources` | URL health (live, dead, likely hallucinated), quote spans against the fetched page, independence between sources, and a warning when a source does not say whether its author asserts, concedes or rejects the passage |
+| `verify answer <draft.md>` | sentences that say people were killed, removed or robbed without saying by whom |
+| `fetch <url> --find "<word>"` | read a page into the run's store and find words in it |
 | `pack init\|add-ref\|csl`, `validate-pack` | build and check a research pack; CSL-JSON for Zotero |
 | `probe`, `lint`, `keys`, `doctor`, `cache` | endpoint health, registry checks, optional keys, setup, saved answers |
 
-Full list: [skills/historywright/references/cli.md](skills/historywright/references/cli.md).
+Full list: [skills/historywright/references/cli.md](skills/historywright/references/cli.md). Each command with its real output is in the wiki's [Commands](https://github.com/m4bwav/historywright/wiki/Commands).
 
 ## Install
 
@@ -119,12 +121,12 @@ Everything works without keys. Two free ones raise limits, and both are in your 
 Paid and gated sources (the ctext.org API, JSTOR, the Oxford Classical Dictionary and the like) are never queried:
 the registry names them as places to look.
 
-## Verified (2026-10-17, Windows 11, Python 3.14)
+## Verified (Windows 11, Python 3.14)
 
-- `tests/test_hw.py`: 31 offline tests (HTTP from recorded fixtures): the JDN test vectors, BCE spans, Old Style,
+- `tests/test_hw.py`: 70 offline tests at 0.8.3 (HTTP from recorded fixtures): the JDN test vectors, BCE spans, Old Style,
   EDTF, Wikidata decoding of the Caesar statements, quote spans, URL health, independence, the good and bad
   packs, the cache, keys, the registry lint and the DILA table builder.
-- Live runs: the Caesar statements above; "April 4, 1975" in Wikipedia's Microsoft article maps to its three
+- Live runs of 2026-10-17: the Caesar statements above; "April 4, 1975" in Wikipedia's Microsoft article maps to its three
   footnotes (a BBC timeline, a 1995 Fortune interview, Paul Allen's memoir); 崇禎三年四月初三 converts to
   14 May 1630 and the Kangxi era runs 18 February 1662 to 20 December 1722 in DILA's tables; Alesia comes back from
   Pleiades and WHG; CHGIS finds 長安 in 700; a fabricated URL is labelled `likely_hallucinated`; a real DOI quoted
@@ -145,7 +147,8 @@ The wiki's [Works with](https://github.com/m4bwav/historywright/wiki/Works-with)
 CI (`.github/workflows/tests.yml`) runs on Linux, macOS and Windows with Python 3.9 and 3.14:
 `tests/check_skills.py` (frontmatter, description and body limits, relative links, LF endings, the evergreen
 companions, the registry lint, and a guard that fails on any key-like string, home-folder path or AI credit line),
-`tests/test_hw.py` and `scripts/budget.py` (install size and the text every session loads).
+`tests/test_hw.py` and `scripts/budget.py` (the text under `skills/` that an agent can read, and the text every session
+loads).
 
 ## Privacy
 

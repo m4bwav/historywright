@@ -61,6 +61,14 @@ Windows then WSL; the verifier's default COMMIT is 078613e. diffout: only the ve
 warnings (empty now that DPLA has a probe) changed. `outputs` 64 checked, 0 missing, 7 skipped; `check` 0 errors;
 `live` 12 pages, 0 failures, anchors 45 links, 0 broken.
 
+Update for v0.8.3 (2027-01-01): every page re-run against v0.8.3 (01c045a) on Ubuntu (WSL) and Windows; the
+verifier's default COMMIT is 01c045a and it has four new sections (sources-role, verify-answer, src-getty,
+wd-sparql). Changed besides the version and live counts: the missing-role warning on five pack examples, and
+`verify-quote`, where penelope.uchicago.edu's certificate did not verify on either system, so the two pages that show
+it keep the 0.6.1 output under a dated skip marker (drop it when a run reads the page again). `getty-vocab` matches
+whole names exactly, capitals included: "amphora" finds nothing, "Amphora" finds the vessel. Update also the counts
+in FAQ, the release table and sections in Versions-and-Upgrading, and the test count in Development and the README.
+
 ## Updating the wiki later
 
 1. `git -C <wiki dir> pull --ff-only`, then edit the pages.

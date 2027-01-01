@@ -29,7 +29,7 @@ import urllib.request
 import zipfile
 
 sys.stdout.reconfigure(encoding="utf-8", newline="\n")  # the saved output stays LF on Windows too
-COMMIT = sys.argv[1] if len(sys.argv) > 1 else "078613e2d42251e16b4a570990189a556eef82a4"  # v0.6.1
+COMMIT = sys.argv[1] if len(sys.argv) > 1 else "01c045ab9318b7d25b8975656e0614eca6f580f1"  # v0.8.3
 WORK = tempfile.mkdtemp(prefix="hwwiki_")
 url = "https://codeload.github.com/m4bwav/historywright/zip/" + COMMIT
 zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url, timeout=120).read())).extractall(WORK)
@@ -313,6 +313,31 @@ python hw.py verify quote --url "https://archive.org/download/youngmillwrightm00
 
 snippet("add-ref-ia", """
 python hw.py pack add-ref sawmill --ia youngmillwrightm00evan --canvas 301 --title "Evans 1795, a plate" --licence "public domain" --object-date 1795 --place Philadelphia --accession youngmillwrightm00evan --institution "Internet Archive"
+""")
+
+# since 0.7.0 and 0.8.0: the role of a passage, and harm with no actor named
+_so["sources"][0]["role"] = "conceded"
+_so["sources"][0]["removes"] = 1
+write("pack-measured/sources.json", json.dumps(_so, indent=1, ensure_ascii=False))
+snippet("sources-role", """
+python hw.py verify sources pack-measured/sources.json --offline --any-url
+""")
+
+write("draft.md", """The village was burned in the spring of 1838.
+Its families were removed to the west by the United States Army.
+Two hundred cattle were seized.
+""")
+snippet("verify-answer", """
+python hw.py verify answer draft.md
+""")
+
+# since 0.8.2: the relaunched Getty endpoint and the new Wikidata Query Service
+snippet("src-getty", """
+python hw.py src getty-vocab "Amphora" --limit 2
+""")
+
+snippet("wd-sparql", """
+python hw.py wd sparql "SELECT ?when WHERE { wd:Q1048 p:P569/psv:P569/wikibase:timeValue ?when }"
 """)
 
 # ---------------------------------------------------------------- historywright-sources
