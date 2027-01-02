@@ -121,6 +121,40 @@ class Dates(unittest.TestCase):
         self.assertEqual(s["years"], 199)
         self.assertTrue(s["crosses_bc_ad"])
 
+    def test_born_windows(self):
+        day = lambda y, m, d: D.to_jdn(y, m, d, "gregorian")
+        self.assertEqual(D.born_window("34@1900-06-01"), (day(1865, 6, 2), day(1866, 6, 1)))
+        self.assertEqual(D.born_window("8m@1850-06-01"), (day(1849, 9, 2), day(1849, 10, 1)))
+        self.assertEqual(D.born_window("10@1910"), (day(1899, 1, 2), day(1900, 12, 31)))  # the day of the record is not known
+        self.assertEqual(D.born_window("born:1866"), (day(1866, 1, 1), day(1866, 12, 31)))
+        self.assertEqual(D.born_window("1@2001-02-28")[1], day(2000, 2, 28))  # born on the 29th: 1 on 1 March or 28 February
+        for bad in ("34", "34@c. 1900", "born:c. 1866", "400@1900", "x@1900",
+                    "34@1900-02-30", "3@1900-06-31", "34@1900-13-01", "born:1866-02-29"):
+            with self.assertRaises(ValueError, msg=bad):
+                D.born_window(bad)
+
+    def test_born_finds_the_common_window(self):
+        code, d = run("cal", "born", "4@1870-06-01", "33@1900-06-01", "61@1927-03-03", "70@1920-01-01")
+        self.assertEqual(code, 0, d)
+        self.assertEqual(d["agree"], 2)
+        self.assertEqual(d["windows"][0]["born"], ["1865-06-02", "1866-03-03"])
+        self.assertEqual([(o["record"], o["days"]) for o in d["windows"][0]["off"]],
+                         [("33@1900-06-01", 91), ("70@1920-01-01", -5631)])
+        code, d = run("cal", "born", "13@1880-06-01", "12@1880-06-02")
+        self.assertNotIn("-0.0", json.dumps(d))
+
+    def test_born_says_which_calendar(self):
+        says = lambda *a: any("Julian" in n for n in run("cal", "born", *a)[1].get("notes", []))
+        self.assertTrue(says("3@1752-08-20", "--cal", "julian"))
+        self.assertTrue(says("5@1584-01-01"))
+        self.assertFalse(says("34@1900-06-01"))
+
+    def test_born_errors_and_third_value(self):
+        for args in (("born",), ("born", "34"), ("span", "1661", "1722", "1800"), ("date", "12", "July", "1900")):
+            code, d = run("cal", *args)
+            self.assertNotEqual(code, 0, args)
+            self.assertFalse(d["ok"], args)
+
     def test_os_ns_and_dual_year(self):
         d = D.describe_jdn(D.julian_to_jdn(1917, 10, 25), "RU")
         self.assertEqual(d["gregorian"]["iso"], "1917-11-07")

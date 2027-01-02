@@ -27,6 +27,7 @@ command.
 | `cal date "<date>" [--cal julian\|gregorian] [--country GB] [--cjk]` | read a date (BC/AD, ISO astronomical, AUC, AH with Hijri month names, Kalends/Nones/Ides, O.S./N.S.; `c.` or `circa` adds EDTF `~`) to JDN, Julian, Gregorian, AUC, tabular Islamic, EDTF |
 | `cal jdn <n> [--cjk]` | every calendar's reading of one day |
 | `cal span "<start>" "<end>"` | exact days, years, months and days between two dates |
+| `cal born AGE@DATE ... [born:DATE]` | first and last possible day of birth for each stated age (`34@1900-06-01`, `8m@1850-06-01`), the days that fit the most records, and how far the others are off |
 | `cal era <name>`, `cal cjk <date>` | East Asian eras (every match) and era dates to Western dates; `cal setup` builds the table |
 | `cache get "<question>" [--max-age DAYS]`, `cache put <entry.json>`, `cache list` | researched answers with sources and retrieval dates |
 | `verify url <url>...` | live, dead (with archived copy), likely_hallucinated, unknown |

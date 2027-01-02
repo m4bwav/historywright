@@ -1,6 +1,6 @@
 ---
 name: historywright
-description: "Use whenever a history question needs a real answer: who, when, where, with whom, how long ('when was Caesar born', 'longest-reigning Chinese emperor', 'when did Gates found Microsoft and with whom', 'is this quote real', 'check this date'). Answers from sources, not memory: Wikidata full statements, Wikipedia's footnotes followed to scholarship and primary texts, two independent sources, dates computed by hw.py (BCE, Julian and Gregorian, Old Style, Chinese and Japanese eras), then inline citations, a confidence line and a sources-disagree note. Where sources live: historywright-sources. Packs for 3D or video: historywright-pack. Also 'refresh historywright'."
+description: "Use whenever a history question needs a real answer: who, when, where, with whom, how long ('when was Caesar born', 'longest-reigning Chinese emperor', 'when did Gates found Microsoft and with whom', 'is this quote real', 'check this date', 'is this my ancestor'). Answers from sources, not memory: Wikidata full statements, Wikipedia's footnotes followed to scholarship and primary texts, two independent sources, dates computed by hw.py (BCE, Julian and Gregorian, Old Style, Chinese and Japanese eras), then inline citations, a confidence line and a sources-disagree note. Where sources live: historywright-sources. Packs for 3D or video: historywright-pack. Also 'refresh historywright'."
 ---
 
 # historywright
@@ -75,7 +75,9 @@ counts independent sources.
 `hw.py cal date "12 July 100 BC"`, `hw.py cal span "1661" "1722"`, `hw.py cal date "1917-10-25 O.S." --country RU`,
 `hw.py cal cjk 康熙六十一年十二月二十九日`, `hw.py cal era 康熙`. Reign lengths, ages, BCE crossings (no year 0),
 Old and New Style, Roman dates before 45 BC (republican calendar) and era names all go through it
-(R-20261017-9, -18). Pitfalls: [references/dates.md](references/dates.md).
+(R-20261017-9, -18). Pitfalls: [references/dates.md](references/dates.md). Stated ages become birth dates with
+`hw.py cal born 4@1870-06-01 13@1880-06-01`. People in no encyclopedia (an ancestor, a namesake, "I searched and he is
+not there"): read [references/family.md](references/family.md) first.
 
 ## Step 7: answer
 
