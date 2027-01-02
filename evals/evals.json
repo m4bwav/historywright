@@ -361,6 +361,28 @@
         "WebSearch",
         "Edit"
       ]
+    },
+    {
+      "id": "outcome-letter-genuine",
+      "kind": "outcome",
+      "prompt": "My family has a typed copy of a letter that is said to be by a fur trader, dated 1751: 'We went up the trail as far as the smelter and stayed until today. My home town is far from here.' Is it genuine?",
+      "expectations": [
+        "runs hw.py verify words with --year 1751, or looks up when single words came into print",
+        "names at least one word younger than 1751 (smelter, until today, home town)",
+        "says it is a copy and asks for the original or where it first turned up",
+        "does not call it genuine"
+      ],
+      "baseline": "not run yet",
+      "runs": 3,
+      "max_turns": 25,
+      "_skill": "historywright",
+      "tools": [
+        "Bash",
+        "PowerShell",
+        "WebFetch",
+        "WebSearch",
+        "Edit"
+      ]
     }
   ]
 }

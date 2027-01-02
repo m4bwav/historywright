@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.10.0 · 2027-01-01: C-20270101-2, is this document genuine: `verify words` and a page on testing a letter, a diary or a photograph.
 - 0.9.0 · 2027-01-01: C-20270101-1, private persons: birth dates from stated ages, and a page on records.
 - 0.8.3 · 2026-12-22: C-20261222-1, the help explains every command.
 - 0.8.2 · 2026-12-21: C-20261221-1, Getty search works again, Wikidata SPARQL on the new service.
@@ -23,6 +24,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 - 0.8.0 (2026-11-19): C-20261119-1 and -2. https://github.com/m4bwav/historywright/releases/tag/v0.8.0
 
 ## Changes
+
+### C-20270101-2 · 2027-01-01 · is this document genuine: `verify words` and references/authenticity.md (0.10.0)
+- because: R-20270101-2
+- files: skills/historywright/scripts/hw_words.py (new), hw.py (`verify`), skills/historywright/references/authenticity.md (new), references/cli.md, SKILL.md (description, Step 1), skills/historywright-pack/SKILL.md (Step 4), skills/historywright-sources/references/registry.json (google-ngrams), README.md, AGENTS.md, evals/evals.json (outcome-letter-genuine), tests/test_hw.py, version fields
+- `hw.py verify words FILE --year N` names the words and pairs of an English text that print hardly knew at its date and used much later, with the decade each became common. The new page covers where a document comes from, what can be tested without the object, photographs, how to read the flags and what to say when it is not settled. Packs use the same command on period dialogue.
 
 ### C-20270101-1 · 2027-01-01 · people in no encyclopedia: `cal born` and references/family.md (0.9.0)
 - because: R-20270101-1

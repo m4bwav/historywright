@@ -1,6 +1,6 @@
 ---
 name: historywright
-description: "Use whenever a history question needs a real answer: who, when, where, with whom, how long ('when was Caesar born', 'longest-reigning Chinese emperor', 'when did Gates found Microsoft and with whom', 'is this quote real', 'check this date', 'is this my ancestor'). Answers from sources, not memory: Wikidata full statements, Wikipedia's footnotes followed to scholarship and primary texts, two independent sources, dates computed by hw.py (BCE, Julian and Gregorian, Old Style, Chinese and Japanese eras), then inline citations, a confidence line and a sources-disagree note. Where sources live: historywright-sources. Packs for 3D or video: historywright-pack. Also 'refresh historywright'."
+description: "Use whenever a history question needs a real answer: who, when, where, with whom, how long ('when was Caesar born', 'longest-reigning Chinese emperor', 'when did Gates found Microsoft and with whom', 'is this quote real', 'is this my ancestor', 'is this letter genuine'). Answers from sources, not memory: Wikidata full statements, Wikipedia's footnotes followed to scholarship and primary texts, two independent sources, dates computed by hw.py (BCE, Julian and Gregorian, Old Style, Chinese and Japanese eras), then inline citations, a confidence line and a sources-disagree note. Where sources live: historywright-sources. Packs for 3D or video: historywright-pack. Also 'refresh historywright'."
 ---
 
 # historywright
@@ -9,7 +9,7 @@ Answers history questions by researching sources. Model memory routes the questi
 it is never the answer. Every claim in the reply rests on a page this run fetched and read.
 
 Script: `scripts/hw.py` in this folder (Python 3.9+, standard library, one JSON object per command; its modules
-`hw_net.py`, `hw_dates.py`, `hw_sources.py`, `hw_check.py` and `hw_pdf.py` sit beside it and are never run alone). Run
+`hw_net.py`, `hw_dates.py`, `hw_sources.py`, `hw_check.py`, `hw_words.py` and `hw_pdf.py` sit beside it and are never run alone). Run
 `python <this folder>/scripts/hw.py doctor` once per session; it says what works here (contact for the
 User-Agent, optional keys, the East Asian calendar table). Run it by that full path from the user's working
 folder, never after `cd` into this folder: a `.historywright/` folder there holds that project's own cache.
@@ -27,6 +27,7 @@ Pin down the reading before searching, because many history questions have two t
 
 - formal reign or actual power (Kangxi 61 years formally; Qianlong's de facto rule ran to 1799);
 - founding, partnership, incorporation or trade-name registration (Microsoft 1975, 1976, 1981);
+- the thing itself: is this letter, diary or photograph genuine? Read [references/authenticity.md](references/authenticity.md) first;
 - which calendar (the October Revolution is 25 October Old Style, 7 November New Style);
 - "longest", "first", "founder": by whose list, counted how.
 
