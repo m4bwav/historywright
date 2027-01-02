@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.10.1 · 2027-01-02: C-20270102-1, one recorded story is not the habit of a group.
 - 0.10.0 · 2027-01-01: C-20270101-2, is this document genuine: `verify words` and a page on testing a letter, a diary or a photograph.
 - 0.9.0 · 2027-01-01: C-20270101-1, private persons: birth dates from stated ages, and a page on records.
 - 0.8.3 · 2026-12-22: C-20261222-1, the help explains every command.
@@ -24,6 +25,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 - 0.8.0 (2026-11-19): C-20261119-1 and -2. https://github.com/m4bwav/historywright/releases/tag/v0.8.0
 
 ## Changes
+
+### C-20270102-1 · 2027-01-02 · one recorded story is not the habit of a group (0.10.1)
+- because: R-20270102-1
+- files: skills/historywright/SKILL.md (Step 7: the answer's form and one rule), version fields
+- The form of the answer now says whom a sentence may be about: one officer in the source stays one officer. A question about a group that only single stories answer gets those stories by name and the remark that how usual this was is not known.
 
 ### C-20270101-2 · 2027-01-01 · is this document genuine: `verify words` and references/authenticity.md (0.10.0)
 - because: R-20270101-2

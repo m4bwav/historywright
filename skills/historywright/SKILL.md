@@ -84,6 +84,8 @@ not there"): read [references/family.md](references/family.md) first.
 
 ```
 <the reading answered, then the answer in one or two sentences with inline citations [1] [2]>
+<the subject of each sentence is whoever its source speaks of: a story about one officer gives "Captain X took",
+never "officers took"; a rule or a count for all of them gives "officers took">
 <details that matter: alternatives, the other reading, who holds each view>
 
 Confidence: high | medium | low: <what is uncertain and why>
@@ -96,6 +98,9 @@ AI-researched with historywright; sources fetched and read on <date>.
   view is the consensus. A settled finding is stated as fact; no false balance (R-20261017-11).
 - Classify every disagreement before writing the note: an outdated source, a different frame (formal reign
   against actual power), or a genuine scholarly dispute (R-20261017-24).
+- A question about a group met only by stories of single people: tell those by name and add that how usual this was
+  is not known, since people write down what struck them as odd. A rule, a count, or a witness who speaks of them
+  all answers it outright (R-20270102-1).
 - The confidence reason is a limiting condition where one exists; precision never exceeds the source's; "many
   historians" becomes names or a count ([references/answer-format.md](references/answer-format.md); R-20261113-1).
 - Motive and feeling claims carry a source; myth corrections say `contradicted` or `unverifiable`; `hw.py verify
