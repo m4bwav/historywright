@@ -13,6 +13,7 @@ Every command prints one JSON object and fails soft ({"ok": false, "error": ...}
   cal date|jdn|span|era|cjk|setup dates in code: JDN, Julian/Gregorian, BCE, AUC, O.S./N.S., Islamic, CJK eras
   cache get|put|list              answers already researched, with sources and retrieval dates
   verify url|quote|doi|qid|sources|answer   URL health, quote spans, DOIs, QIDs, a sources.json, agentless harm
+  verify words FILE --year N      words of an English text that print hardly knew at its date and used much later
   fetch URL [--find TERM]         read a page into the run's page store, its text to a file; find terms (long-s too)
   pack init|add-ref|csl           research packs (polywright asset folders); validate-pack DIR checks one
   probe [--only ids]              every registry endpoint, to catch moves between refreshes
@@ -39,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hw_check as C  # noqa: E402
 import hw_dates as D  # noqa: E402
 import hw_sources as S  # noqa: E402
+import hw_words as W  # noqa: E402
 from hw_net import (write_text, REGISTRY_PATH, SKILLS, VERSION, config_path, contact, emit, fail, fetch,  # noqa: E402
                     get_json, get_key, home, home_source, load_config, mask, qs, registry, save_config, today,
                     user_agent, user_home, utf8_stdout)
@@ -254,6 +256,18 @@ def cmd_verify(a):
         except (OSError, IndexError) as e:
             return fail("cannot read answer file: %s" % e)
         return out(C.agentless_harm(text))
+    if a.sub == "words":
+        if len(a.values) != 1 or not re.fullmatch(r"\d{4}", a.year or ""):
+            return fail("verify words needs one text file and --year, the year the text is said to be from")
+        try:
+            raw = Path(a.values[0]).read_bytes()
+        except OSError as e:
+            return fail("cannot read text file: %s" % e)
+        try:
+            text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+        except UnicodeDecodeError:
+            text = raw.decode("cp1252", errors="replace")
+        return out(W.younger(text, int(a.year), a.limit))
     if a.sub == "sources":
         try:
             doc = C.load_json(a.values[0])
@@ -347,7 +361,7 @@ def cmd_probe(a):
 
 
 ACCESS = {"open", "ua-required", "key-optional", "key-required", "paid", "browse-only", "bulk-only", "link-out"}
-ROUTES = {"wd", "wp", "place", "oa", "doi", "cal", "src", "link-out"}
+ROUTES = {"wd", "wp", "place", "oa", "doi", "cal", "src", "verify", "link-out"}
 
 
 def lint_registry(reg):
@@ -600,8 +614,8 @@ def build():
     x.add_argument("--max-age", type=float)
     x.set_defaults(fn=cmd_cache)
 
-    x = sp.add_parser("verify", help="check a URL, quote, DOI, Wikidata id, sources.json or a whole answer")
-    x.add_argument("sub", choices=["url", "quote", "doi", "qid", "sources", "answer"])
+    x = sp.add_parser("verify", help="check a URL, quote, DOI, Wikidata id, sources.json or a whole answer, or date the words of a text")
+    x.add_argument("sub", choices=["url", "quote", "doi", "qid", "sources", "answer", "words"])
     x.add_argument("values", nargs="*")
     x.add_argument("--url")
     x.add_argument("--quote")
@@ -611,6 +625,7 @@ def build():
     x.add_argument("--year")
     x.add_argument("--label")
     x.add_argument("--offline", action="store_true", help="sources: structure only, no network")
+    x.add_argument("--limit", type=int, default=400, help="words: ask for at most so many words and pairs (default 400, about 260 words of text)")
     x.add_argument("--any-url", action="store_true", help="sources: do not require each URL in the fetch log")
     x.set_defaults(fn=cmd_verify)
 

@@ -66,6 +66,7 @@ still work.
 | `cal date\|span\|born\|jdn\|era\|cjk` | Julian Day Number arithmetic: BCE without a year 0, Julian and Gregorian by country, Old Style, AUC, tabular Islamic, Chinese, Japanese and Korean eras; `born` turns stated ages into the birth dates they allow |
 | `verify url\|quote\|doi\|qid\|sources` | URL health (live, dead, likely hallucinated), quote spans against the fetched page, independence between sources, and a warning when a source does not say whether its author asserts, concedes or rejects the passage |
 | `verify answer <draft.md>` | sentences that say people were killed, removed or robbed without saying by whom |
+| `verify words <file> --year N` | words in an English text that print hardly knew at its date and used much later, for testing a letter, a diary or a period dialogue |
 | `fetch <url> --find "<word>"` | read a page into the run's store and find words in it |
 | `pack init\|add-ref\|csl`, `validate-pack` | build and check a research pack; CSL-JSON for Zotero |
 | `probe`, `lint`, `keys`, `doctor`, `cache` | endpoint health, registry checks, optional keys, setup, saved answers |
@@ -123,7 +124,7 @@ the registry names them as places to look.
 
 ## Verified (Windows 11, Python 3.14)
 
-- `tests/test_hw.py`: 74 offline tests at 0.9.0 (HTTP from recorded fixtures): the JDN test vectors, BCE spans, Old Style,
+- `tests/test_hw.py`: 84 offline tests at 0.10.0 (HTTP from recorded fixtures): the JDN test vectors, BCE spans, Old Style,
   EDTF, Wikidata decoding of the Caesar statements, quote spans, URL health, independence, the good and bad
   packs, the cache, keys, the registry lint and the DILA table builder.
 - Live runs of 2026-10-17: the Caesar statements above; "April 4, 1975" in Wikipedia's Microsoft article maps to its three

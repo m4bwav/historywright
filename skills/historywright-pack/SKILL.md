@@ -53,7 +53,7 @@ that period comes from Commons and Europeana (R-20261017-8). An empty search is 
 
 ## Step 4: the anachronism checklist
 
-Write `anachronism.md`: what did not exist yet, what is commonly shown wrong, and what the evidence says about
+Narration or dialogue set in the past: `hw.py verify words script.txt --year N` lists words younger than the scene. Write `anachronism.md`: what did not exist yet, what is commonly shown wrong, and what the evidence says about
 colour, material and shape, each item cited to sources.json. Generated pictures made later from the pack are
 labelled reconstructions, never evidence.
 

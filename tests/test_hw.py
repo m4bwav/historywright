@@ -11,6 +11,7 @@ import re
 import shutil
 import sys
 import tempfile
+import urllib.parse
 import unittest
 from pathlib import Path
 
@@ -29,6 +30,7 @@ import hw  # noqa: E402
 import hw_check as C  # noqa: E402
 import hw_dates as D  # noqa: E402
 import hw_sources as S  # noqa: E402
+import hw_words as W  # noqa: E402
 
 
 def run(*argv):
@@ -438,6 +440,108 @@ class CacheAndKeys(unittest.TestCase):
     def test_openalex_needs_consent(self):
         code, r = run("keys", "openalex", "--email", "someone@example.org")
         self.assertTrue(r.get("needs_confirmation"))
+
+
+class WordsYoungerThanTheDate(unittest.TestCase):
+    """verify words: rates come from a made-up Ngram Viewer, one number a year from 1700 to 2019."""
+
+    def viewer(self, steps, fail_after=None):
+        """steps: {phrase: [(year from, rate)]}; every other phrase is in print at one rate throughout, None never was."""
+        self.calls = []
+
+        def get_json(url, **kw):
+            words = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)["content"][0].split(",")
+            self.calls.append(words)
+            if fail_after is not None and len(self.calls) > fail_after:
+                return None, W.N.Response(429, {}, b"", url, error="HTTP 429")
+            rows = []
+            for w in words:
+                plan = steps.get(w, [(1700, 1e-6)])
+                if plan is not None:
+                    rows.append({"ngram": w.replace("'", " '"), "timeseries": [next((r for y0, r in reversed(plan) if y >= y0), 0.0) for y in range(1700, 2020)]})
+            return rows, W.N.Response(200, {}, b"[]", url)
+        old, W.N.get_json = W.N.get_json, get_json
+        self.addCleanup(setattr, W.N, "get_json", old)
+
+    def texts(self, r):
+        return [x["text"] for x in r["younger"]]
+
+    def test_a_later_word_is_named_with_its_decade(self):
+        self.viewer({"smelter": [(1700, 0.0), (1882, 1e-6)], "the smelter": [(1700, 1e-9), (1905, 1e-6)], "fmelter": None, "the fmelter": None})
+        r = W.younger("We went to the smelter and home.", 1751)
+        self.assertEqual((r["ok"], self.texts(r)), (True, ["smelter"]))
+        self.assertEqual((r["younger"][0]["common_from"], r["younger"][0]["also_in"]), (1880, ["the smelter"]))  # one find, not two
+        self.assertEqual(r["younger"][0]["share_of_later_peak"], 0.0)
+
+    def test_a_pair_of_old_words_stands_alone(self):
+        self.viewer({"home front": [(1700, 0.0), (1940, 1e-6)], "smelter": [(1700, 0.0), (1882, 1e-6)]})
+        r = W.younger("the home front stood by the smelter", 1830)
+        self.assertEqual(sorted(self.texts(r)), ["home front", "smelter"])
+        self.assertNotIn("also_in", str(r))
+
+    def test_another_language_is_refused(self):
+        self.viewer({})
+        german = "Der alte Mann ging gestern wieder nach Hause und schrieb einen langen Brief an seine liebe Mutter. " * 4
+        r = W.younger(german, 1780)
+        self.assertFalse(r["ok"])
+        self.assertIn("English", r["error"])
+        self.assertEqual(self.calls, [])
+        self.assertTrue(W.younger("We walked to the mill, and it was late in the day. " * 5, 1780)["ok"])
+
+    def test_soon_common_or_always_rare_is_nothing(self):
+        self.viewer({"barrack": [(1700, 0.0), (1785, 1e-6)], "quillet": [(1700, 0.0), (1900, 5e-9)], "waggon": [(1700, 3e-8), (1900, 1e-6)], "zzyx": None})
+        self.assertEqual(self.texts(W.younger("barrack quillet waggon zzyx", 1751)), [])
+
+    def test_the_long_s_is_asked_for_before_a_word_is_blamed(self):
+        steps = {"possible": [(1700, 0.0), (1805, 1e-6)], "poffible": [(1700, 1e-6), (1805, 0.0)], "sister": [(1700, 0.0), (1860, 1e-6)], "fifter": None}
+        self.viewer(steps)
+        self.assertEqual(self.texts(W.younger("possible", 1740)), [])
+        self.assertIn(["poffible"], self.calls)
+        self.assertEqual(self.texts(W.younger("sister", 1740)), ["sister"])
+        self.viewer({"possible": [(1700, 0.0), (1900, 1e-6)]})
+        self.assertEqual(self.texts(W.younger("possible", 1830)), ["possible"])
+        self.assertEqual(len(self.calls), 1)
+
+    def test_a_last_s_was_never_long(self):
+        self.viewer({"smelters": [(1700, 0.0), (1882, 1e-6)], "fmelters": None})
+        self.assertEqual(self.texts(W.younger("smelters", 1751)), ["smelters"])
+        self.assertEqual(self.calls, [["smelters"], ["fmelters"]])
+
+    def test_names_and_phrase_ends_stay_out(self):
+        self.assertEqual(W.grams("Then Gist came home, went north. it's a well-known trail"), [
+            "came", "home", "came home", "went", "north", "went north", "it's", "well-known", "trail", "well-known trail"])
+
+    def test_a_refused_request_is_no_clean_bill(self):
+        self.viewer({}, fail_after=1)
+        text = " ".join("word%s" % c for c in "abcdefghijklmnopqrst")
+        r = W.younger(text, 1751)
+        self.assertEqual((r["ok"], r["asked"]), (False, 12))
+        self.assertIn("429", r["error"])
+        self.assertEqual(r["not_asked"], len(W.grams(text)) - 12)
+        self.viewer({"sister": [(1700, 0.0), (1900, 1e-6)]}, fail_after=1)
+        r = W.younger("sister", 1740)  # the long-s form was not answered
+        self.assertEqual((r["ok"], self.texts(r)), (False, []))
+
+    def test_limit_and_years(self):
+        self.viewer({})
+        for none in (0, -5):  # nothing asked must not read as nothing found
+            self.assertFalse(W.younger("one house stood", 1751, limit=none)["ok"])
+        r = W.younger("one house stood under trees", 1751, limit=3)
+        self.assertEqual((r["asked"], r["asked"] + r["not_asked"]), (3, len(W.grams("one house stood under trees"))))
+        for year in (1719, 1980):
+            self.assertFalse(W.younger("house", year)["ok"])
+        self.assertFalse(W.younger("Peter Paul 1751", 1751)["ok"])
+
+    def test_command(self):
+        self.viewer({"smelter": [(1700, 0.0), (1882, 1e-6)], "fmelter": None})
+        p = Path(TMP_HOME) / "letter.txt"
+        for enc in ("utf-8-sig", "cp1252", "utf-16"):
+            p.write_bytes("the smelter\u2019s fire, smelter".encode(enc))
+            code, d = run("verify", "words", str(p), "--year", "1751")
+            self.assertEqual((code, self.texts(d)), (0, ["smelter"]))
+        for argv in ((str(p),), (str(p), "--year", "51"), ("--year", "1751"), (str(p) + "x", "--year", "1751")):
+            code, d = run("verify", "words", *argv)
+            self.assertEqual((code, d["ok"]), (1, False))
 
 
 class Registry(unittest.TestCase):

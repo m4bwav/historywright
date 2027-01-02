@@ -1,6 +1,6 @@
 {
   "registry": "1",
-  "updated": "2026-12-21",
+  "updated": "2027-01-01",
   "notes": "Seed source registry for historywright, read by hw.py and the historywright-sources skill. tier: 1 primary or expert-curated, 2 curated reference or aggregator, 3 crowd-sourced tertiary (a finder, never the cited authority). access: open (no sign-up), ua-required (refuses clients without an identifying User-Agent), key-optional (works keyless at reduced depth; a free key goes further), key-required (needs a key: with route src it is a free instant key substituted for {key}; with route link-out it is gated by email or approval), paid (subscription), browse-only (web pages, no API), bulk-only (dumps or GitHub, no query API), link-out (only a link). route: wd, wp, place, oa, doi or cal when an hw.py command owns the source; src when the generic search block works; link-out when hw.py does not query it (paid, browse-only, bulk-only, bot-walled, or an open API the JSON search cannot drive, such as XML, SPARQL or identifier lookups; such an API keeps its probe). search: {q} is the URL-encoded query and {key} the user's key; items is a dotted path to the result list (empty means the response itself; an object's values are taken as a list); fields are dotted paths inside one item (numeric segments index lists; an empty path means the item itself); optional link is a URL template filled from the extracted fields; optional skip drops leading rows (a CDX header); optional headers are sent with the search and with the probe (a header-gated API such as artic). detail: a second call per result, its url filled from the field named by id_field; items null means the response is the record. ua: plain means send 'historywright <contact email>' instead of the standard User-Agent. pace_s: minimum seconds between requests to the host, from the documented limit (0.5 when none is documented, never below 0.1). probe: one cheap keyless call (or a public demo key) and its expected status; null for paid, browse-only, bulk-only and bot-walled entries. mirrors: Wikipedia mirror and derivative domains (suffix match) that never count as independent corroboration.",
   "mirrors": [
     "academic-accelerator.com",
@@ -2623,6 +2623,36 @@
       "notes": "SEC refused hw.py's standard User-Agent (403 on efts.sec.gov and data.sec.gov, 2026-10-17) and accepted the plain form 'historywright <contact email>' (ua: plain). 10 requests/s. Full-text search (efts, filings from 2001) is unofficial; the documented route is data.sec.gov/submissions/CIK##########.json (Microsoft: CIK0000789019).",
       "checked": "2026-10-17",
       "research": "R-20261017-6"
+    },
+    {
+      "id": "google-ngrams",
+      "name": "Google Books Ngram Viewer",
+      "use": "How often a word or phrase was printed in each year since 1500 (English and seven more languages): dates the words of a doubtful text",
+      "kind": "archive",
+      "regions": [
+        "world"
+      ],
+      "eras": [
+        "early-modern",
+        "modern",
+        "contemporary"
+      ],
+      "tier": 2,
+      "licence": "free for any purpose, with acknowledgement",
+      "access": "open",
+      "key": null,
+      "host": "books.google.com",
+      "pace_s": 1.0,
+      "route": "verify",
+      "url": "https://books.google.com/ngrams",
+      "search": null,
+      "detail": null,
+      "probe": {
+        "url": "https://books.google.com/ngrams/json?content=home+front&year_start=1700&year_end=2019&corpus=en&smoothing=0",
+        "expect": 200
+      },
+      "notes": "Used by `hw.py verify words`. Undocumented JSON behind the public viewer, twelve phrases of up to five words a call; robots.txt does not close /ngrams. Counts from scans: before about 1815 the long s is read as f, and a wrong date on one book gives a word a false early year, so a rate near zero says more than a first year.",
+      "checked": "2027-01-01"
     },
     {
       "id": "wayback",
