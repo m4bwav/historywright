@@ -11,11 +11,13 @@ only a later copy taken for the original; that is no fraud. If nobody can show a
 
 ## 2. Follow it back
 
+Write each point below with the address of the page you read it on, in brackets. A point without such a page gets the words "not looked up"
+and the search you would run, and nothing else. What you remember of a famous piece counts as not looked up.
+
 - **First seen**: when and where does it first turn up in a catalogue, a book or a newspaper? A gap between its date and that day is
   the thing to explain. An old chest, a fire that took the original and an owner who will not show it are gaps, not explanations.
 - **Owners**: each hand from the maker to now. A chain with a hole is a lead, never a proof.
 - **Who gains**: money, a family's rank, a cause.
-- **Not looked up is its own answer**: write "not looked up" beside a point you did not check. Never fill it with "none" or a likely owner.
 - **Who examined it**: search the title with "forgery", "authenticity" and "provenance" (`hw.py oa search`). Somebody has often done the work.
 
 ## 3. Test the inside from here
