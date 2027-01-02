@@ -469,9 +469,24 @@ class WordsYoungerThanTheDate(unittest.TestCase):
     def test_a_later_word_is_named_with_its_decade(self):
         self.viewer({"smelter": [(1700, 0.0), (1882, 1e-6)], "the smelter": [(1700, 1e-9), (1905, 1e-6)], "fmelter": None, "the fmelter": None})
         r = W.younger("We went to the smelter and home.", 1751)
-        self.assertEqual((r["ok"], self.texts(r)), (True, ["smelter", "the smelter"]))
-        self.assertEqual([x["common_from"] for x in r["younger"]], [1880, 1900])
+        self.assertEqual((r["ok"], self.texts(r)), (True, ["smelter"]))
+        self.assertEqual((r["younger"][0]["common_from"], r["younger"][0]["also_in"]), (1880, ["the smelter"]))  # one find, not two
         self.assertEqual(r["younger"][0]["share_of_later_peak"], 0.0)
+
+    def test_a_pair_of_old_words_stands_alone(self):
+        self.viewer({"home front": [(1700, 0.0), (1940, 1e-6)], "smelter": [(1700, 0.0), (1882, 1e-6)]})
+        r = W.younger("the home front stood by the smelter", 1830)
+        self.assertEqual(sorted(self.texts(r)), ["home front", "smelter"])
+        self.assertNotIn("also_in", str(r))
+
+    def test_another_language_is_refused(self):
+        self.viewer({})
+        german = "Der alte Mann ging gestern wieder nach Hause und schrieb einen langen Brief an seine liebe Mutter. " * 4
+        r = W.younger(german, 1780)
+        self.assertFalse(r["ok"])
+        self.assertIn("English", r["error"])
+        self.assertEqual(self.calls, [])
+        self.assertTrue(W.younger("We walked to the mill, and it was late in the day. " * 5, 1780)["ok"])
 
     def test_soon_common_or_always_rare_is_nothing(self):
         self.viewer({"barrack": [(1700, 0.0), (1785, 1e-6)], "quillet": [(1700, 0.0), (1900, 5e-9)], "waggon": [(1700, 3e-8), (1900, 1e-6)], "zzyx": None})
@@ -520,7 +535,7 @@ class WordsYoungerThanTheDate(unittest.TestCase):
     def test_command(self):
         self.viewer({"smelter": [(1700, 0.0), (1882, 1e-6)], "fmelter": None})
         p = Path(TMP_HOME) / "letter.txt"
-        for enc in ("utf-8-sig", "cp1252"):
+        for enc in ("utf-8-sig", "cp1252", "utf-16"):
             p.write_bytes("the smelter\u2019s fire, smelter".encode(enc))
             code, d = run("verify", "words", str(p), "--year", "1751")
             self.assertEqual((code, self.texts(d)), (0, ["smelter"]))

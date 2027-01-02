@@ -10,6 +10,7 @@ FIRST, LAST, STEP = 1700, 2019, 5
 RATIO = 0.02   # rate around the date against the later peak
 FLOOR = 1e-8   # a later peak below this is too rare to mean anything
 GAP = 50       # a word common within so many years was only ahead of print
+PLAIN = {"the", "and", "of", "to", "in", "that", "with", "for", "my", "was", "it", "is"}  # an eighth of any English text and more
 LONG_S = 1815  # until about here print used the long s, which the scans read as f: "poffeffion"
 
 
@@ -65,6 +66,9 @@ def younger(text, year, limit=400):
     words = grams(text)
     if not words:
         return {"ok": False, "error": "no English words in the text"}
+    every = re.findall(r"[^\W\d_]+", text.lower())
+    if len(every) >= 40 and sum(w in PLAIN for w in every) < len(every) / 20:
+        return {"ok": False, "error": "this does not read as English, and only English is checked"}
     asked = words[:limit]
     got, err = rates(asked)
     hits = {w: judge(t, year) for w, t in got.items() if t}
@@ -79,6 +83,12 @@ def younger(text, year, limit=400):
             elif more[f]:
                 hits[w] = judge([a + b for a, b in zip(got[w], more[f])], year)
     rows = [{"text": w, "share_of_later_peak": h[0], "common_from": h[1]} for w, h in hits.items() if h]
+    found = {r["text"]: r for r in rows if " " not in r["text"]}
+    for r in [r for r in rows if " " in r["text"]]:  # a pair that holds a flagged word is the same find
+        owner = next((found[w] for w in r["text"].split() if w in found), None)
+        if owner:
+            owner.setdefault("also_in", []).append(r["text"])
+            rows.remove(r)
     rows.sort(key=lambda r: (r["share_of_later_peak"], -r["common_from"]))
     out = {"ok": not err, "year": year, "asked": len(got), "not_asked": len(words) - len(got), "younger": rows,
            "source": "Google Books Ngram Viewer, English"}

@@ -47,19 +47,22 @@ A forgery stays a source, for the time and the aims of its maker. Until it is se
 ## Reading `verify words`
 
 Give it about 240 words of the document alone: cut the editor's notes, headings and page numbers out first. English only, years 1720 to 1979.
-In passages of that length, with texts the command was not tuned on:
+In passages of that length, with texts the command was not tuned on (a word and the pairs it stands in, `also_in`, count as one find):
 
-| Passages | 3 or more flags | Flags each |
+| Passages | 2 or more finds | 3 or more |
 |---|---|---|
-| genuine, 1750 to 1861 (24) | 3 | 0 to 5, none at all in 16 |
-| written by two language models as if from 1776 to 1861 (12) | 9 | 1 to 9 |
-| the Horn Papers, a frontier diary forged in the 20th century (11) | 11 | 6 to 13 |
+| genuine letters, diaries and essays, 1720 to 1875 (51) | 7 | 3 |
+| written by two language models as if from 1776 to 1861 (12) | 11 | 7 |
+| by a model told to use no word later than the date (6) | 0 | 0 |
+| the Horn Papers, a frontier diary forged in the 20th century (11) | 11 | 11 |
+| novels of 1899 to 1904 set in the 1770s (3) | 3 | 2 |
 
-- **Look at each flag before you count it.** Most flags in the three genuine passages had a plain reason: an editor's footnotes left in the
-  text, spelling made modern ("headquarters" for "head-quarters", "today" for "to-day"), and words that became common about 50 years later.
+- **Look at each flag before you count it.** Most finds in the genuine passages had a plain reason: an editor's footnotes left in the
+  text, spelling made modern ("headquarters" for "head-quarters", "everything" for "every thing"), and words that became common 50 to 80 years later
+  (`common_from`; one essay of 1720 had eight, all common by 1800, because little print survives from before 1750).
   Ask for the older spelling in a second file; if that is not flagged, the word is a transcriber's.
 - **Then weigh what is left.** A thing or a phrase that print has only a century later ("smelter", "liquidity") says more than three
   pairs of everyday words. Open the word in a historical dictionary before you call it impossible: speech is older than print.
-- **No flags prove nothing.** A careful forger, a copied original and many texts dated after 1850 pass. Names and the first word of a
+- **No flags prove nothing.** A forger who checks his words, a copied original and many texts dated after 1850 pass. Names and the first word of a
   sentence are never looked at. Books with a wrong date in the collection can hide a late word.
 - Say how many words and pairs were asked (`asked`) and how many were left out (`not_asked`).

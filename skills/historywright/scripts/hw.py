@@ -264,7 +264,7 @@ def cmd_verify(a):
         except OSError as e:
             return fail("cannot read text file: %s" % e)
         try:
-            text = raw.decode("utf-8-sig")
+            text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
         except UnicodeDecodeError:
             text = raw.decode("cp1252", errors="replace")
         return out(W.younger(text, int(a.year), a.limit))
