@@ -29,7 +29,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 ### C-20270102-1 · 2027-01-02 · one recorded story is not the habit of a group (0.10.1)
 - because: R-20270102-1
 - files: skills/historywright/SKILL.md (Step 7: the answer's form and one rule), version fields
-- The form of the answer now says whom a sentence may be about: one officer in the source stays one officer. A question about a group that only single stories answer gets those stories by name and the remark that how usual this was is not known.
+- The form of the answer now says whom a sentence may be about: one person's story stays under that person's name. A question about a group that only single stories answer gets those stories by name and the remark that how usual this was is not known.
 
 ### C-20270101-2 · 2027-01-01 · is this document genuine: `verify words` and references/authenticity.md (0.10.0)
 - because: R-20270101-2

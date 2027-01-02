@@ -84,8 +84,8 @@ not there"): read [references/family.md](references/family.md) first.
 
 ```
 <the reading answered, then the answer in one or two sentences with inline citations [1] [2]>
-<the subject of each sentence is whoever its source speaks of: a story about one officer gives "Captain X took",
-never "officers took"; a rule or a count for all of them gives "officers took">
+<the subject of each sentence is whoever its source speaks of: one person's story is told under that person's own name,
+never as what the whole group did; a rule or a count for all of them may speak of the group>
 <details that matter: alternatives, the other reading, who holds each view>
 
 Confidence: high | medium | low: <what is uncertain and why>
